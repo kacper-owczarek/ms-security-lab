@@ -42,3 +42,12 @@ terraform.rc
 # Optional: ignore plan files saved before destroying Terraform configuration
 # Uncomment the line below if you want to ignore planout files.
 # planout
+
+# Terraform plan files can contain secrets
+*tfplan*
+
+# --- Lab: never publish ---
+# Local secrets and environment values (tenant ID, client IDs)
+.env
+# Unsanitized evidence: raw screenshots and exports with tenant data
+evidence/raw/
