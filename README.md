@@ -54,3 +54,10 @@ See [docs/decisions](docs/decisions/).
 ## Sanitization
 Tenant IDs, domain names and IP addresses outside the lab range are replaced with placeholders.
 Raw evidence stays in `evidence/raw/`, which is git-ignored.
+
+## Supply chain
+- GitHub account protected with hardware-backed passkeys (two FIDO2 security keys).
+- Git over SSH with `ed25519-sk` keys that never leave the security key; every push needs PIN and touch.
+- All commits are signed with the same hardware key and shown as Verified.
+- Branch ruleset on `main`: pull requests only, signed commits required, no force pushes or deletions.
+- Secret scanning with push protection and Dependabot alerts and updates enabled.
