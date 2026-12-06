@@ -1,4 +1,5 @@
 resource "azurerm_key_vault" "lab" {
+  #checkov:skip=CKV2_AZURE_32:Public network access is disabled and nothing in the lab VNet reads secrets yet; a private endpoint adds cost without risk reduction here. Revisit if a workload in the VNet needs the vault.
   name                          = "kv-mslab-${var.name_suffix}"
   location                      = data.azurerm_resource_group.lab.location
   resource_group_name           = data.azurerm_resource_group.lab.name
