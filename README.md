@@ -41,12 +41,15 @@ flowchart LR
 ## Status
 | Stage | Content | Status |
 | --- | --- | --- |
-| 0 | Repo, on-prem AD lab, Terraform pipeline, tenant plan, AD assessment | In progress |
-| 1 | Tenant and Sentinel | Planned |
+| 0 | Repo, on-prem AD lab, Terraform pipeline, tenant plan, AD assessment | Done |
+| 1 | Tenant and Sentinel | In progress |
 | 2 | Identity: Cloud Sync, CA, PIM, MDI | Planned |
 | 3 | Endpoints and email: Intune, MDE, LAPS, MDO | Planned |
 | 4 | Attack simulations and detections | Planned |
 | 5 | Write-ups and publication | Planned |
+
+## Results
+- [Active Directory assessment – PingCastle (risk score 50 → 10)](docs/assessments/pingcastle.md)
 
 ## Design decisions
 See [docs/decisions](docs/decisions/).
