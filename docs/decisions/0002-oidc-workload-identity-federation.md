@@ -33,6 +33,10 @@ request in the repository obtain a token that can change infrastructure.
 ## Consequences
 No secret to rotate or leak, and a compromised pull request can read but not change
 infrastructure or state. Dependabot updates to the provider are not planned on the PR;
-their effect is visible in the `apply` job before approval. Reader may miss actions a
+their effect is visible in the `apply` job before approval. The first state blob must be created by the apply identity: on the first `init`
+the azurerm backend writes an empty state under a lock, which the read-only plan
+identity cannot do (403 `AuthorizationPermissionMismatch`). The first deployment was
+therefore approved without a PR plan; from then on PR plans read the existing state.
+Reader may miss actions a
 refresh needs (for example `sharedKeys/action` on Log Analytics); if `plan` fails with
 403, the fix is a custom role with that single action, not Contributor.

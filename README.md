@@ -43,7 +43,7 @@ flowchart LR
 | --- | --- | --- |
 | 0 | Repo, on-prem AD lab, Terraform pipeline, tenant plan, AD assessment | Done |
 | 1 | Tenant and Sentinel | In progress |
-| 2 | Identity: Cloud Sync, CA, PIM, MDI | Planned |
+| 2 | Identity: Cloud Sync, CA, PIM, MDI | In progress |
 | 3 | Endpoints and email: Intune, MDE, LAPS, MDO | Planned |
 | 4 | Attack simulations and detections | Planned |
 | 5 | Write-ups and publication | Planned |
