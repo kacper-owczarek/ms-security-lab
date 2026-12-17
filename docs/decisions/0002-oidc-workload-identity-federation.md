@@ -1,27 +1,38 @@
 # 0002: OIDC workload identity federation for the pipeline
 
-**Status:** Accepted
+**Status:** Accepted (revised: separate plan and apply identities)
 
 ## Context
 GitHub Actions deploys Azure resources with Terraform. The repository is public,
 so any long-lived credential stored for the pipeline is a standing risk: it can leak
 through logs, forks or a compromised workflow, and it has to be rotated by hand.
+A single identity for `plan` and `apply` would also let anyone who can open a pull
+request in the repository obtain a token that can change infrastructure.
 
 ## Decision
-- The pipeline identity is an Entra ID app registration with no client secret and no
-  certificate. GitHub Actions exchanges its short-lived OIDC token for an Entra ID token.
-- Two federated credentials, each limited to one context:
-  - `pull_request`: used by the `plan` job;
-  - `environment:lab`: used by the `apply` job, which requires manual approval and
-    runs only from `main`.
+- Two Entra ID app registrations with no client secret and no certificate. GitHub
+  Actions exchanges its short-lived OIDC token for an Entra ID token.
+  - `gh-ms-security-lab-plan`: federated credential for `pull_request`; Reader on
+    `rg-mslab` and Storage Blob Data Reader on the `tfstate` container.
+  - `gh-ms-security-lab-apply`: federated credential for `environment:lab` only;
+    Contributor on `rg-mslab` and Storage Blob Data Contributor on the `tfstate` container.
+    The `lab` environment requires manual approval and deploys only from `main`.
+- `plan` on pull requests runs with `-lock=false` because taking the state lock needs
+  write access to the blob. A PR plan is advisory; the `apply` job re-plans on `main`
+  under the lock and applies exactly that plan.
 - Subjects use the immutable format with owner and repository IDs
   (`repo:<owner>@<owner_id>/<repo>@<repo_id>:...`), so a renamed or recreated account
   or repository with the same name cannot match.
-- Forked pull requests do not receive `id-token: write`, so they cannot request tokens.
-- The identity is Contributor on `rg-mslab` and Storage Blob Data Contributor on the
-  state container only.
+- The `plan` job runs only for pull requests from this repository opened by a person:
+  forked and Dependabot pull requests receive no OIDC token, so the job is skipped
+  for them instead of failing.
+- Contributor cannot assign roles. Any future `azurerm_role_assignment` needs a
+  deliberate decision (a constrained User Access Administrator assignment), not a
+  broader default role.
 
 ## Consequences
-No secret to rotate or leak. In this lab `plan` and `apply` share one identity; in
-production they would use separate identities, Reader for `plan` and Contributor for
-`apply`, so a compromised pull request could not change infrastructure.
+No secret to rotate or leak, and a compromised pull request can read but not change
+infrastructure or state. Dependabot updates to the provider are not planned on the PR;
+their effect is visible in the `apply` job before approval. Reader may miss actions a
+refresh needs (for example `sharedKeys/action` on Log Analytics); if `plan` fails with
+403, the fix is a custom role with that single action, not Contributor.
