@@ -90,7 +90,8 @@ assign "$PLAN_APP_ID"  "Storage Blob Data Reader"      "$STATE_CONTAINER_SCOPE"
 assign "$APPLY_APP_ID" "Contributor"                   "$LAB_RG_SCOPE"
 assign "$APPLY_APP_ID" "Storage Blob Data Contributor" "$STATE_CONTAINER_SCOPE"
 
-# 6. Values for GitHub: Settings -> Secrets and variables -> Actions -> Variables (identifiers, not secrets)
+# 6. Values for GitHub: Settings -> Secrets and variables -> Actions -> Secrets
+#    (identifiers, not credentials; stored as secrets so public logs mask them, ADR 0001)
 echo "AZURE_CLIENT_ID_PLAN=${PLAN_APP_ID}"
 echo "AZURE_CLIENT_ID_APPLY=${APPLY_APP_ID}"
 echo "AZURE_TENANT_ID=$(az account show --query tenantId -o tsv)"

@@ -33,7 +33,8 @@ variable "vm_admin_ssh_public_key" {
 variable "tags" {
   type = map(string)
   default = {
-    project = "ms-security-lab"
-    env     = "lab"
+    project    = "ms-security-lab"
+    env        = "lab"
+    managed_by = "terraform"
   }
 }
