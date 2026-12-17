@@ -75,6 +75,17 @@ jobs:
       - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
           terraform_wrapper: false
+      - name: Check configuration
+        # Secrets are masked in logs, so fail early with a readable message instead of a DNS or auth error
+        env:
+          TFSTATE_SA: ${{ secrets.TFSTATE_STORAGE_ACCOUNT }}
+        run: |
+          guid='^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+          for v in ARM_TENANT_ID ARM_SUBSCRIPTION_ID ARM_CLIENT_ID; do
+            [[ "${!v}" =~ $guid ]] || { echo "::error::$v is empty or not a GUID"; exit 1; }
+          done
+          [[ "$TFSTATE_SA" =~ ^[a-z0-9]{3,24}$ ]] || { echo "::error::TFSTATE_STORAGE_ACCOUNT must be 3-24 lowercase letters or digits"; exit 1; }
+          [[ "$TF_VAR_name_suffix" =~ ^[a-z0-9]{2,8}$ ]] || { echo "::error::NAME_SUFFIX must be 2-8 lowercase letters or digits"; exit 1; }
       - run: terraform init -input=false -backend-config="storage_account_name=${{ secrets.TFSTATE_STORAGE_ACCOUNT }}"
       # Read-only identity: no state lock (needs blob write); a PR plan is advisory, apply re-plans on main
       - name: Plan
@@ -103,6 +114,17 @@ jobs:
       - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
           terraform_wrapper: false
+      - name: Check configuration
+        # Secrets are masked in logs, so fail early with a readable message instead of a DNS or auth error
+        env:
+          TFSTATE_SA: ${{ secrets.TFSTATE_STORAGE_ACCOUNT }}
+        run: |
+          guid='^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+          for v in ARM_TENANT_ID ARM_SUBSCRIPTION_ID ARM_CLIENT_ID; do
+            [[ "${!v}" =~ $guid ]] || { echo "::error::$v is empty or not a GUID"; exit 1; }
+          done
+          [[ "$TFSTATE_SA" =~ ^[a-z0-9]{3,24}$ ]] || { echo "::error::TFSTATE_STORAGE_ACCOUNT must be 3-24 lowercase letters or digits"; exit 1; }
+          [[ "$TF_VAR_name_suffix" =~ ^[a-z0-9]{2,8}$ ]] || { echo "::error::NAME_SUFFIX must be 2-8 lowercase letters or digits"; exit 1; }
       - run: terraform init -input=false -backend-config="storage_account_name=${{ secrets.TFSTATE_STORAGE_ACCOUNT }}"
       - name: Plan
         run: terraform plan -input=false -no-color -out=tfplan > plan.log 2>&1 || { tail -n 40 plan.log; exit 1; }
