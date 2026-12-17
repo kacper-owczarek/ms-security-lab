@@ -21,7 +21,7 @@ variable "deploy_test_vm" {
 variable "enable_sentinel" {
   description = "Onboard Microsoft Sentinel on law-mslab; starts the 31-day free period"
   type        = bool
-  default     = false
+  default     = true
 }
 
 variable "vm_admin_ssh_public_key" {
