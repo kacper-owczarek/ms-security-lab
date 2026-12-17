@@ -16,12 +16,16 @@ concurrency:
 env:
   TF_IN_AUTOMATION: "true"
   ARM_USE_OIDC: "true"
-  ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
   ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
   ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
   TF_VAR_name_suffix: ${{ vars.NAME_SUFFIX }}
   TF_VAR_budget_email: ${{ secrets.BUDGET_EMAIL }}
   TF_VAR_vm_admin_ssh_public_key: ${{ vars.VM_SSH_PUBLIC_KEY }}
+  # Public repo: logs are public, so plan/apply output goes to files and
+  # only resource addresses and actions are printed (ADR 0001).
+  SUMMARY_JQ: >-
+    .resource_changes[]? | select(.change.actions != ["no-op"])
+    | "| \(.change.actions | join(", ")) | `\(.address)` |"
 
 defaults:
   run:
@@ -34,52 +38,79 @@ jobs:
       contents: read
       security-events: write
     steps:
-      - uses: actions/checkout@v6
-      - uses: hashicorp/setup-terraform@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
           terraform_wrapper: false
       - run: terraform fmt -check -recursive
       - run: terraform init -backend=false -input=false
       - run: terraform validate
       - name: Checkov
-        run: pipx run checkov --directory . --framework terraform --compact -o cli -o sarif --output-file-path console,results.sarif
+        run: pipx run checkov==3.4.15 --directory . --framework terraform --compact -o cli -o sarif --output-file-path console,results.sarif
       - name: Upload Checkov results
         if: always()
-        uses: github/codeql-action/upload-sarif@v4
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: terraform/results.sarif
           category: checkov
 
   plan:
     needs: validate
-    if: github.event_name == 'pull_request' && vars.AZURE_CLIENT_ID != ''
+    # Only PRs from this repo by a person: fork and Dependabot runs get no OIDC token
+    if: >-
+      github.event_name == 'pull_request'
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.actor != 'dependabot[bot]'
+      && vars.AZURE_CLIENT_ID_PLAN != ''
     runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
+    env:
+      ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID_PLAN }}
     steps:
-      - uses: actions/checkout@v6
-      - uses: hashicorp/setup-terraform@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
           terraform_wrapper: false
       - run: terraform init -input=false -backend-config="storage_account_name=${{ vars.TFSTATE_STORAGE_ACCOUNT }}"
-      - run: terraform plan -input=false -no-color -out=tfplan
+      # Read-only identity: no state lock (needs blob write); a PR plan is advisory, apply re-plans on main
+      - name: Plan
+        run: terraform plan -input=false -no-color -lock=false -out=tfplan > plan.log 2>&1 || { tail -n 40 plan.log; exit 1; }
       - name: Plan summary
-        run: terraform show -no-color tfplan >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          {
+            echo "### Plan: $(grep -E '^(Plan:|No changes)' plan.log || echo 'see job')"
+            echo "| Action | Resource |"
+            echo "| --- | --- |"
+            terraform show -json tfplan | jq -r "$SUMMARY_JQ"
+          } >> "$GITHUB_STEP_SUMMARY"
 
   apply:
     needs: validate
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.AZURE_CLIENT_ID != ''
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.AZURE_CLIENT_ID_APPLY != ''
     runs-on: ubuntu-latest
     environment: lab
     permissions:
       contents: read
       id-token: write
+    env:
+      ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID_APPLY }}
     steps:
-      - uses: actions/checkout@v6
-      - uses: hashicorp/setup-terraform@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
           terraform_wrapper: false
       - run: terraform init -input=false -backend-config="storage_account_name=${{ vars.TFSTATE_STORAGE_ACCOUNT }}"
-      - run: terraform plan -input=false -no-color -out=tfplan
-      - run: terraform apply -input=false tfplan
+      - name: Plan
+        run: terraform plan -input=false -no-color -out=tfplan > plan.log 2>&1 || { tail -n 40 plan.log; exit 1; }
+      - name: Plan summary
+        run: |
+          {
+            echo "### Applied: $(grep -E '^(Plan:|No changes)' plan.log || echo 'see job')"
+            echo "| Action | Resource |"
+            echo "| --- | --- |"
+            terraform show -json tfplan | jq -r "$SUMMARY_JQ"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Apply
+        run: terraform apply -input=false -no-color tfplan > apply.log 2>&1 || { tail -n 40 apply.log; exit 1; }
