@@ -16,6 +16,11 @@ identifiers and evidence that should not be published.
 - Workflow logs of a public repository are public. Terraform `plan` and `apply` output
   is written to files on the runner; the job summary lists only resource addresses and
   actions. On failure the last lines of the log are printed for debugging.
+- Azure identifiers used by the pipeline (tenant, subscription, client IDs, state
+  storage account, name suffix) are not credentials, but they are stored as GitHub
+  secrets, not variables, so they are masked in public logs. A single non-sensitive
+  variable, `AZURE_DEPLOY_ENABLED`, switches the Azure jobs on, because job-level
+  conditions cannot read secrets.
 - No secrets in the repository: Azure access uses OIDC federation, sensitive
   Terraform variables are marked `sensitive`, and push protection blocks known secret patterns.
 
