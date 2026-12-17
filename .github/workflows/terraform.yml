@@ -48,12 +48,14 @@ jobs:
       - run: terraform init -backend=false -input=false
       - run: terraform validate
       - name: Checkov
+        # Run from the repo root so SARIF paths are terraform/<file> and alerts link to the code
+        working-directory: .
         run: pipx run checkov==3.4.15 --directory . --framework terraform --compact -o cli -o sarif --output-file-path console,results.sarif
       - name: Upload Checkov results
         if: always()
         uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
-          sarif_file: terraform/results.sarif
+          sarif_file: results.sarif
           category: checkov
 
   plan:
