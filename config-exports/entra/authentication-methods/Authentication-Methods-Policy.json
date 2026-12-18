@@ -1,0 +1,277 @@
+{
+  "displayName": "Authentication Methods Policy",
+  "description": "The tenant-wide policy that controls which authentication methods are allowed in the tenant, authentication method registration requirements, and self-service password reset settings",
+  "lastModifiedDateTime": "2026-12-09T18:49:23.4728923Z",
+  "policyVersion": "1.5",
+  "policyMigrationState": null,
+  "registrationEnforcement": {
+    "authenticationMethodsRegistrationCampaign": {
+      "snoozeDurationInDays": 1,
+      "state": "default",
+      "excludeTargets": [],
+      "includeTargets": [
+        {
+          "id": "all_users",
+          "targetType": "group",
+          "targetedAuthenticationMethod": "FIDO2"
+        }
+      ]
+    }
+  },
+  "authenticationMethodConfigurations": [
+    {
+      "@odata.type": "#microsoft.graph.fido2AuthenticationMethodConfiguration",
+      "id": "Fido2",
+      "state": "enabled",
+      "isSelfServiceRegistrationAllowed": true,
+      "isAttestationEnforced": false,
+      "defaultPasskeyProfile": "00000000-0000-0000-0000-000000000001",
+      "excludeTargets": [],
+      "keyRestrictions": {
+        "isEnforced": false,
+        "enforcementType": "block",
+        "aaGuids": []
+      },
+      "includeTargets": [
+        {
+          "targetType": "group",
+          "id": "<group:sg-admins>",
+          "isRegistrationRequired": false,
+          "allowedPasskeyProfiles": [
+            "<Admins - device-bound>"
+          ]
+        },
+        {
+          "targetType": "group",
+          "id": "<group:sg-breakglass>",
+          "isRegistrationRequired": false,
+          "allowedPasskeyProfiles": [
+            "<Admins - device-bound>"
+          ]
+        },
+        {
+          "targetType": "group",
+          "id": "<group:sg-lab-users>",
+          "isRegistrationRequired": false,
+          "allowedPasskeyProfiles": [
+            "00000000-0000-0000-0000-000000000001"
+          ]
+        }
+      ],
+      "passkeyProfiles": [
+        {
+          "id": "00000000-0000-0000-0000-000000000001",
+          "name": "Default passkey profile",
+          "passkeyTypes": "deviceBound,synced",
+          "attestationEnforcement": "disabled",
+          "keyRestrictions": {
+            "isEnforced": false,
+            "enforcementType": "block",
+            "aaGuids": []
+          }
+        },
+        {
+          "id": "<Admins - device-bound>",
+          "name": "Admins - device-bound",
+          "passkeyTypes": "deviceBound",
+          "attestationEnforcement": "registrationOnly",
+          "keyRestrictions": {
+            "isEnforced": true,
+            "enforcementType": "allow",
+            "aaGuids": [
+              "a25342c0-3cdc-4414-8e46-f4807fca511c",
+              "e77e3c64-05e3-428b-8824-0cbeb04b829d"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "@odata.type": "#microsoft.graph.microsoftAuthenticatorAuthenticationMethodConfiguration",
+      "id": "MicrosoftAuthenticator",
+      "state": "enabled",
+      "isSoftwareOathEnabled": true,
+      "excludeTargets": [],
+      "featureSettings": {
+        "displayAppInformationRequiredState": {
+          "state": "default",
+          "includeTarget": {
+            "targetType": "group",
+            "id": "all_users"
+          },
+          "excludeTarget": {
+            "targetType": "group",
+            "id": "00000000-0000-0000-0000-000000000000"
+          }
+        },
+        "displayLocationInformationRequiredState": {
+          "state": "default",
+          "includeTarget": {
+            "targetType": "group",
+            "id": "all_users"
+          },
+          "excludeTarget": {
+            "targetType": "group",
+            "id": "00000000-0000-0000-0000-000000000000"
+          }
+        }
+      },
+      "includeTargets": [
+        {
+          "targetType": "group",
+          "id": "<group:sg-lab-users>",
+          "isRegistrationRequired": false,
+          "authenticationMode": "any"
+        }
+      ]
+    },
+    {
+      "@odata.type": "#microsoft.graph.smsAuthenticationMethodConfiguration",
+      "id": "Sms",
+      "state": "disabled",
+      "telecomProviderSettings": null,
+      "excludeTargets": [],
+      "includeTargets": [
+        {
+          "targetType": "group",
+          "id": "all_users",
+          "isRegistrationRequired": false,
+          "isUsableForSignIn": false
+        }
+      ]
+    },
+    {
+      "@odata.type": "#microsoft.graph.temporaryAccessPassAuthenticationMethodConfiguration",
+      "id": "TemporaryAccessPass",
+      "state": "enabled",
+      "defaultLifetimeInMinutes": 60,
+      "defaultLength": 8,
+      "minimumLifetimeInMinutes": 60,
+      "maximumLifetimeInMinutes": 480,
+      "isUsableOnce": true,
+      "excludeTargets": [],
+      "includeTargets": [
+        {
+          "targetType": "group",
+          "id": "<group:sg-admins>",
+          "isRegistrationRequired": false
+        },
+        {
+          "targetType": "group",
+          "id": "<group:sg-breakglass>",
+          "isRegistrationRequired": false
+        }
+      ]
+    },
+    {
+      "@odata.type": "#microsoft.graph.softwareOathAuthenticationMethodConfiguration",
+      "id": "SoftwareOath",
+      "state": "disabled",
+      "excludeTargets": [],
+      "includeTargets": [
+        {
+          "targetType": "group",
+          "id": "all_users",
+          "isRegistrationRequired": false
+        }
+      ]
+    },
+    {
+      "@odata.type": "#microsoft.graph.voiceAuthenticationMethodConfiguration",
+      "id": "Voice",
+      "state": "disabled",
+      "isOfficePhoneAllowed": false,
+      "telecomProviderSettings": null,
+      "excludeTargets": [],
+      "includeTargets": [
+        {
+          "targetType": "group",
+          "id": "all_users",
+          "isRegistrationRequired": false
+        }
+      ]
+    },
+    {
+      "@odata.type": "#microsoft.graph.emailAuthenticationMethodConfiguration",
+      "id": "Email",
+      "state": "disabled",
+      "allowExternalIdToUseEmailOtp": "default",
+      "excludeTargets": [],
+      "includeTargets": [
+        {
+          "targetType": "group",
+          "id": "all_users",
+          "isRegistrationRequired": false
+        }
+      ]
+    },
+    {
+      "@odata.type": "#microsoft.graph.x509CertificateAuthenticationMethodConfiguration",
+      "id": "X509Certificate",
+      "state": "disabled",
+      "excludeTargets": [],
+      "certificateUserBindings": [
+        {
+          "x509CertificateField": "PrincipalName",
+          "userProperty": "userPrincipalName",
+          "priority": 1,
+          "trustAffinityLevel": "low"
+        },
+        {
+          "x509CertificateField": "RFC822Name",
+          "userProperty": "userPrincipalName",
+          "priority": 2,
+          "trustAffinityLevel": "low"
+        },
+        {
+          "x509CertificateField": "SubjectKeyIdentifier",
+          "userProperty": "certificateUserIds",
+          "priority": 3,
+          "trustAffinityLevel": "high"
+        }
+      ],
+      "authenticationModeConfiguration": {
+        "x509CertificateAuthenticationDefaultMode": "x509CertificateSingleFactor",
+        "x509CertificateDefaultRequiredAffinityLevel": "low",
+        "rules": []
+      },
+      "issuerHintsConfiguration": {
+        "state": "disabled"
+      },
+      "certificateAuthorityScopes": [],
+      "crlValidationConfiguration": {
+        "state": "disabled",
+        "exemptedCertificateAuthoritiesSubjectKeyIdentifiers": []
+      },
+      "includeTargets": [
+        {
+          "targetType": "group",
+          "id": "all_users",
+          "isRegistrationRequired": false
+        }
+      ]
+    },
+    {
+      "@odata.type": "#microsoft.graph.verifiableCredentialsAuthenticationMethodConfiguration",
+      "id": "VerifiableCredentials",
+      "state": "disabled",
+      "excludeTargets": [],
+      "includeTargets": []
+    },
+    {
+      "@odata.type": "#microsoft.graph.qrCodePinAuthenticationMethodConfiguration",
+      "id": "QRCodePin",
+      "state": "disabled",
+      "standardQRCodeLifetimeInDays": 365,
+      "pinLength": 8,
+      "excludeTargets": [],
+      "includeTargets": [
+        {
+          "targetType": "group",
+          "id": "all_users",
+          "isRegistrationRequired": false
+        }
+      ]
+    }
+  ]
+}
