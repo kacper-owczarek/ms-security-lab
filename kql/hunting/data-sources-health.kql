@@ -1,0 +1,23 @@
+// Data sources health: which tables received data in the last 24 hours and when.
+// Run in Defender portal > Advanced hunting (or law-mslab > Logs).
+// A source that is expected but missing, or whose LastEvent is hours old, needs a look.
+let expected = datatable(SourceTable: string, Source: string) [
+    "SigninLogs", "Entra ID interactive sign-ins",
+    "AADNonInteractiveUserSignInLogs", "Entra ID non-interactive sign-ins",
+    "AADServicePrincipalSignInLogs", "Entra ID service principal sign-ins (pipeline)",
+    "AuditLogs", "Entra ID audit",
+    "AADRiskyUsers", "Entra ID risky users",
+    "AADUserRiskEvents", "Entra ID user risk events",
+    "OfficeActivity", "Microsoft 365 audit (Exchange, SharePoint, Teams)",
+    "AzureActivity", "Azure subscription activity"
+];
+let seen = union isfuzzy=true withsource=SourceTable
+    SigninLogs, AADNonInteractiveUserSignInLogs, AADServicePrincipalSignInLogs, AuditLogs,
+    AADRiskyUsers, AADUserRiskEvents, OfficeActivity, AzureActivity
+| where TimeGenerated > ago(1d)
+| summarize Events = count(), LastEvent = max(TimeGenerated) by SourceTable;
+expected
+| join kind=leftouter seen on SourceTable
+| project Source, SourceTable, Events = coalesce(Events, 0), LastEvent,
+          HoursSinceLast = round((now() - LastEvent) / 1h, 1)
+| order by Events asc
