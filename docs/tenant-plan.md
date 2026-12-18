@@ -8,8 +8,8 @@ Stages refer to the lab plan in the README.
 | --- | --- | --- | --- | --- |
 | `bg-01@<tenant>.onmicrosoft.com` | Cloud-only, emergency access | Global Administrator, permanent active | Passkeys on both security keys; long password stored offline | Excluded from every CA policy; each sign-in raises an alert |
 | `bg-02@<tenant>.onmicrosoft.com` | Cloud-only, emergency access | Global Administrator, permanent active | As above | As above |
-| `kacper.admin@<domain>` | Cloud-only admin | Eligible in PIM: Global, Security, Intune, Exchange and Hybrid Identity Administrator | Passkey on the primary key, backup on the second key | Member of `sg-admins`; E5 license without Exchange Online |
-| `admin@<tenant>.onmicrosoft.com` | Trial sign-up account | Global Administrator until the end of Stage 2 | Passkey | Roles removed once PIM works |
+| `kacper.admin@<domain>` | Cloud-only admin | Eligible in PIM: Global, Security, Intune, Exchange, Hybrid Identity Administrator and Global Reader (for assessments); Groups Administrator scoped to `AU-CA-Protected` | Passkey on the primary key, backup on the second key | Member of `sg-admins`; E5 license without Exchange Online |
+| `tenant-owner@<tenant>.onmicrosoft.com` | Trial sign-up account, renamed | Billing roles only | Sign-in blocked | Billing administration moved to kacper.admin |
 | `j.kowalski`, `a.nowak`, `t.cel` (`@<domain>`) | Synced from AD (Cloud Sync) | None | Microsoft Authenticator | Test users with E5 licenses |
 | `adm-kacper@ad.<domain>` | On-premises only | Domain Admins | Password | Never synced |
 
@@ -30,8 +30,14 @@ Stages refer to the lab plan in the README.
 | CA005 | User risk high | All users − sg-breakglass | All resources | User risk: high | Require risk remediation | 2 |
 | CA006 | PIM activation step-up | All users − sg-breakglass | Authentication context c1 | None | Phishing-resistant MFA, sign-in frequency every time | 2 |
 | CA007 | Require compliant device for admins | sg-admins − sg-breakglass | All resources | None | Require compliant device | 3 |
+| CA008 | Block device code flow | All users − sg-breakglass | All resources | Authentication flows: device code flow | Block | 2, added after the baseline scan |
+| CA009 | Secure security info registration | All users − sg-breakglass | User action: register security information | None (no trusted location: the admin works over a shared commercial VPN) | Authentication strength: Multifactor authentication; new users register with a TAP | 2, added after the baseline scan |
 
-Every policy starts in report-only mode.
+Every policy starts in report-only mode. The groups that CA policies rely on (`sg-breakglass`,
+`sg-admins`) sit in the restricted management administrative unit `AU-CA-Protected`: tenant-wide
+admins, Global Administrator included, cannot change them; only Groups Administrator scoped to
+the unit (eligible in PIM) can. The deployed policies are exported to
+[`config-exports/entra/`](../config-exports/).
 
 ## Intune and Defender
 | Item | Where |
