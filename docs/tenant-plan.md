@@ -17,7 +17,7 @@ Stages refer to the lab plan in the README.
 | Group | Members | Used by |
 | --- | --- | --- |
 | `sg-breakglass` | bg-01, bg-02 | Exclusion in every CA policy, admin passkey profile, TAP |
-| `sg-admins` | kacper.admin (and admin@ until Stage 2 ends) | CA003, CA007, admin passkey profile, TAP |
+| `sg-admins` | kacper.admin | CA003, CA007, admin passkey profile, TAP |
 | `sg-lab-users` | j.kowalski, a.nowak, t.cel | Group-based licensing, Intune and Defender for Office 365 assignments |
 
 ## Conditional Access

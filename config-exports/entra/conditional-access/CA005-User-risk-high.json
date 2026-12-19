@@ -1,7 +1,7 @@
 {
   "templateId": null,
   "displayName": "CA005 - User risk high",
-  "state": "enabledForReportingButNotEnforced",
+  "state": "enabled",
   "conditions": {
     "userRiskLevels": [
       "high"

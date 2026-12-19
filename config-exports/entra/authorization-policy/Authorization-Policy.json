@@ -1,17 +1,17 @@
 {
-  "allowInvitesFrom": "everyone",
-  "allowedToSignUpEmailBasedSubscriptions": true,
+  "allowInvitesFrom": "adminsAndGuestInviters",
+  "allowedToSignUpEmailBasedSubscriptions": false,
   "allowedToUseSSPR": false,
   "allowEmailVerifiedUsersToJoinOrganization": false,
   "allowUserConsentForRiskyApps": false,
   "blockMsolPowerShell": false,
   "displayName": "Authorization Policy",
   "description": "Used to manage authorization related settings across the company.",
-  "guestUserRoleId": "10dae51f-b6af-4016-8d66-8c2a99b929b3",
+  "guestUserRoleId": "2af84b1e-32c8-42b7-82bc-daa82404023b",
   "defaultUserRolePermissions": {
-    "allowedToCreateApps": true,
-    "allowedToCreateSecurityGroups": true,
-    "allowedToCreateTenants": true,
+    "allowedToCreateApps": false,
+    "allowedToCreateSecurityGroups": false,
+    "allowedToCreateTenants": false,
     "allowedToReadBitlockerKeysForOwnedDevice": true,
     "allowedToReadOtherUsers": true,
     "permissionGrantPoliciesAssigned": [

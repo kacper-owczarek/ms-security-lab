@@ -25,9 +25,9 @@ flowchart LR
   end
   subgraph AZ["Azure subscription"]
     SENT["Log Analytics + Sentinel"]
-    INFRA["VNet, NSG, Key Vault, test VM"]
+    INFRA["VNet, NSG, Key Vault<br/>test VM (optional)"]
   end
-  GH["GitHub Actions: Terraform, Checkov"]
+  GH["GitHub Actions: Terraform, Checkov<br/>plan: Reader, apply: Contributor + approval"]
   DC01 -- "Cloud Sync" --> ENTRA
   DC01 -- "MDI" --> XDR
   WS01 -- "MDE" --> XDR
@@ -35,6 +35,7 @@ flowchart LR
   WS02 -- "MDE" --> XDR
   ENTRA -- "sign-in and audit logs" --> SENT
   XDR -- "incidents, selected tables" --> SENT
+  M365 -- "Microsoft 365 audit" --> SENT
   GH -- "OIDC, no secrets" --> AZ
 ```
 
@@ -50,6 +51,9 @@ flowchart LR
 
 ## Results
 - [Active Directory assessment – PingCastle (risk score 50 → 10)](docs/assessments/pingcastle.md)
+- [Tenant design: accounts, groups, Conditional Access, detections](docs/tenant-plan.md)
+- [Deployed Entra ID configuration, sanitized export](config-exports/)
+- [Microsoft Sentinel data sources and cost controls](docs/sentinel-costs.md)
 
 ## Design decisions
 See [docs/decisions](docs/decisions/).
@@ -61,6 +65,11 @@ Raw evidence stays in `evidence/raw/`, which is git-ignored.
 ## Supply chain
 - GitHub account protected with hardware-backed passkeys (two FIDO2 security keys).
 - Git over SSH with `ed25519-sk` keys that never leave the security key; every push needs PIN and touch.
-- All commits are signed with the same hardware key and shown as Verified.
-- Branch ruleset on `main`: pull requests only, signed commits required, no force pushes or deletions.
-- Secret scanning with push protection and Dependabot alerts and updates enabled.
+- My commits are signed with the same hardware key; merge commits are signed by GitHub. All show as Verified.
+- Branch ruleset on `main`: pull requests only, signed commits required, no force pushes or deletions,
+  `validate` (Terraform fmt and validate, Checkov) required on every pull request.
+- Azure deployments use OIDC federation with two identities: `plan` is read-only, `apply` runs only
+  from `main` after manual approval in the `lab` environment ([ADR 0002](docs/decisions/0002-oidc-workload-identity-federation.md)).
+- Actions are pinned to commit SHAs; Dependabot proposes updates.
+- Secret scanning with push protection, Dependabot alerts and updates, private vulnerability reporting
+  ([security policy](SECURITY.md)).

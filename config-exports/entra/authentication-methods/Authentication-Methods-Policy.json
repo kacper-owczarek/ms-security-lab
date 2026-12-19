@@ -1,7 +1,6 @@
 {
   "displayName": "Authentication Methods Policy",
   "description": "The tenant-wide policy that controls which authentication methods are allowed in the tenant, authentication method registration requirements, and self-service password reset settings",
-  "lastModifiedDateTime": "2026-12-09T18:49:23.4728923Z",
   "policyVersion": "1.5",
   "policyMigrationState": null,
   "registrationEnforcement": {
@@ -90,7 +89,7 @@
       "@odata.type": "#microsoft.graph.microsoftAuthenticatorAuthenticationMethodConfiguration",
       "id": "MicrosoftAuthenticator",
       "state": "enabled",
-      "isSoftwareOathEnabled": true,
+      "isSoftwareOathEnabled": false,
       "excludeTargets": [],
       "featureSettings": {
         "displayAppInformationRequiredState": {
@@ -159,6 +158,11 @@
         {
           "targetType": "group",
           "id": "<group:sg-breakglass>",
+          "isRegistrationRequired": false
+        },
+        {
+          "targetType": "group",
+          "id": "<group:sg-lab-users>",
           "isRegistrationRequired": false
         }
       ]

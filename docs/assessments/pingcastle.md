@@ -1,6 +1,6 @@
 # Active Directory assessment – PingCastle
 
-**Date:** 2026-12-07
+**Date:** 2026-12-06 – 2026-12-07
 **Scope:** lab forest `ad.lab.<domain>` – one domain controller (DC01), one domain-joined Windows 11 (WS01)
 **Tool:** PingCastle Community, `--healthcheck --level Full`, run from WS01 as a standard domain user
 

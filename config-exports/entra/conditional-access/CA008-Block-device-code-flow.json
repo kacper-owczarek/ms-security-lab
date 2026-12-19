@@ -39,7 +39,7 @@
       "excludeGuestsOrExternalUsers": null
     },
     "authenticationFlows": {
-      "transferMethods": "deviceCodeFlow"
+      "transferMethods": "deviceCodeFlow,authenticationTransfer"
     }
   },
   "grantControls": {
