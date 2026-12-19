@@ -30,9 +30,7 @@
       "includeUsers": [
         "All"
       ],
-      "excludeUsers": [
-        "<user:kacper.admin>"
-      ],
+      "excludeUsers": [],
       "includeGroups": [],
       "excludeGroups": [
         "<group:sg-breakglass>"

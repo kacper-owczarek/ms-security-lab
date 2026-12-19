@@ -1,7 +1,7 @@
 {
   "templateId": null,
   "displayName": "CA004 - Sign-in risk medium or high",
-  "state": "enabledForReportingButNotEnforced",
+  "state": "enabled",
   "conditions": {
     "userRiskLevels": [],
     "signInRiskLevels": [

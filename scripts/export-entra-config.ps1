@@ -49,7 +49,7 @@ function Remove-Metadata($Node, [int]$Depth = 0) {
     $clean = [ordered]@{}
     foreach ($p in $Node.PSObject.Properties) {
         if ($Depth -eq 0 -and $p.Name -eq 'id') { continue }
-        if ($p.Name -in 'createdDateTime', 'modifiedDateTime', 'deletedDateTime', '@odata.context') { continue }
+        if ($p.Name -in 'createdDateTime', 'modifiedDateTime', 'lastModifiedDateTime', 'deletedDateTime', '@odata.context') { continue }
         if ($p.Name -like '*@odata.*' -or $p.Name -like '@odata.*' -and $p.Name -ne '@odata.type') { continue }
         $clean[$p.Name] = Remove-Metadata $p.Value ($Depth + 1)
     }

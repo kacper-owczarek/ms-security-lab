@@ -36,6 +36,7 @@ defaults:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       security-events: write
@@ -67,6 +68,7 @@ jobs:
       && github.actor != 'dependabot[bot]'
       && vars.AZURE_DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
       id-token: write
@@ -106,6 +108,7 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.AZURE_DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     environment: lab
+    timeout-minutes: 30
     permissions:
       contents: read
       id-token: write
@@ -130,7 +133,10 @@ jobs:
       - run: terraform init -input=false -backend-config="storage_account_name=${{ secrets.TFSTATE_STORAGE_ACCOUNT }}"
       - name: Plan
         run: terraform plan -input=false -no-color -out=tfplan > plan.log 2>&1 || { tail -n 40 plan.log; exit 1; }
-      - name: Plan summary
+      - name: Apply
+        run: terraform apply -input=false -no-color tfplan > apply.log 2>&1 || { tail -n 40 apply.log; exit 1; }
+      - name: Apply summary
+        # After apply, so the summary only says "Applied" when apply succeeded
         run: |
           {
             echo "### Applied: $(grep -E '^(Plan:|No changes)' plan.log || echo 'see job')"
@@ -138,5 +144,3 @@ jobs:
             echo "| --- | --- |"
             terraform show -json tfplan | jq -r "$SUMMARY_JQ"
           } >> "$GITHUB_STEP_SUMMARY"
-      - name: Apply
-        run: terraform apply -input=false -no-color tfplan > apply.log 2>&1 || { tail -n 40 apply.log; exit 1; }
