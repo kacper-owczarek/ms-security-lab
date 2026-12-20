@@ -51,6 +51,8 @@ flowchart LR
 
 ## Results
 - [Active Directory assessment – PingCastle (risk score 50 → 10)](docs/assessments/pingcastle.md)
+- [Stage 2 identity hardening report (Maester 24% → 51% on the same tests, Entra ID 29% → 64%)](docs/assessments/stage2-identity-report.md) and [control map with licensing and NIS2](docs/assessments/stage2-control-map.md)
+- [Tenant baseline before hardening](docs/assessments/tenant-baseline.md)
 - [Tenant design: accounts, groups, Conditional Access, detections](docs/tenant-plan.md)
 - [Deployed Entra ID configuration, sanitized export](config-exports/)
 - [Microsoft Sentinel data sources and cost controls](docs/sentinel-costs.md)
