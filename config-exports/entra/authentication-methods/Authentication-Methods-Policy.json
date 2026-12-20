@@ -93,7 +93,7 @@
       "excludeTargets": [],
       "featureSettings": {
         "displayAppInformationRequiredState": {
-          "state": "default",
+          "state": "enabled",
           "includeTarget": {
             "targetType": "group",
             "id": "all_users"
@@ -104,7 +104,7 @@
           }
         },
         "displayLocationInformationRequiredState": {
-          "state": "default",
+          "state": "enabled",
           "includeTarget": {
             "targetType": "group",
             "id": "all_users"
