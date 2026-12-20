@@ -4,7 +4,7 @@
   "allowedToUseSSPR": false,
   "allowEmailVerifiedUsersToJoinOrganization": false,
   "allowUserConsentForRiskyApps": false,
-  "blockMsolPowerShell": false,
+  "blockMsolPowerShell": true,
   "displayName": "Authorization Policy",
   "description": "Used to manage authorization related settings across the company.",
   "guestUserRoleId": "2af84b1e-32c8-42b7-82bc-daa82404023b",
@@ -12,7 +12,7 @@
     "allowedToCreateApps": false,
     "allowedToCreateSecurityGroups": false,
     "allowedToCreateTenants": false,
-    "allowedToReadBitlockerKeysForOwnedDevice": true,
+    "allowedToReadBitlockerKeysForOwnedDevice": false,
     "allowedToReadOtherUsers": true,
     "permissionGrantPoliciesAssigned": [
       "ManagePermissionGrantsForOwnedResource.microsoft-dynamically-managed-permissions-for-chat",
