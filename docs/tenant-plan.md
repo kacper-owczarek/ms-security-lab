@@ -1,7 +1,9 @@
 # Tenant plan
 
-Target design of the Microsoft 365 E5 tenant, written before the trial starts.
-Stages refer to the lab plan in the README.
+Target design of the Microsoft 365 E5 tenant. First written before the trial started and extended
+on 2026-12-21, when the scope grew ([ADR 0005](decisions/0005-trial-scope-and-cost-model.md)).
+Stages refer to the README; the company behind the design is described in [organization.md](organization.md).
+Items in stages that have not started are marked *planned*.
 
 ## Accounts
 | Account | Type | Roles | Sign-in | Notes |
@@ -19,6 +21,7 @@ Stages refer to the lab plan in the README.
 | `sg-breakglass` | bg-01, bg-02 | Exclusion in every CA policy, admin passkey profile, TAP |
 | `sg-admins` | kacper.admin | CA003, CA007, admin passkey profile, TAP |
 | `sg-lab-users` | j.kowalski, a.nowak, t.cel | Group-based licensing, Intune and Defender for Office 365 assignments |
+| `sg-dept-finance`, `sg-dept-support`, `sg-dept-engineering` | Dynamic, on the `department` attribute synchronized from AD (*planned*, stage 4) | Scope of sensitivity labels, DLP policies and attack simulations |
 
 ## Conditional Access
 | ID | Name | Users | Target | Conditions | Control | Stage |
@@ -29,9 +32,12 @@ Stages refer to the lab plan in the README.
 | CA004 | Sign-in risk medium or high | All users − sg-breakglass | All resources | Sign-in risk: medium, high | MFA strength, sign-in frequency every time | 2 |
 | CA005 | User risk high | All users − sg-breakglass | All resources | User risk: high | Require risk remediation | 2 |
 | CA006 | PIM activation step-up | All users − sg-breakglass | Authentication context c1 | None | Phishing-resistant MFA, sign-in frequency every time | 2 |
-| CA007 | Require compliant device for admins | sg-admins − sg-breakglass | All resources | None | Require compliant device | 3 |
+| CA007 | Require compliant device for admins | sg-admins and admin directory roles − sg-breakglass | All resources | None | Require compliant device | 3, *planned* |
 | CA008 | Block device code flow | All users − sg-breakglass | All resources | Authentication flows: device code flow | Block | 2, added after the baseline scan |
 | CA009 | Secure security info registration | All users − sg-breakglass | User action: register security information | None (no trusted location: the admin works over a shared commercial VPN) | Authentication strength: Multifactor authentication; new users register with a TAP | 2, added after the baseline scan |
+| CA010 | Require MFA to register or join devices | All users − sg-breakglass | User action: register or join devices | None | Require MFA | 2 in report-only; on in stage 3, together with the device registration MFA setting turned off |
+| CA011 | Admins only from the managed admin device | sg-admins and admin directory roles − sg-breakglass | All resources | Filter for devices: exclude devices with `extensionAttribute1` = `PAW` | Block | 3, *optional* (PAW01) |
+| CA012 | Session control on non-compliant devices | sg-lab-users − sg-breakglass | Office 365 | Filter for devices: `isCompliant` is not true | Session: Conditional Access App Control (Defender for Cloud Apps policy blocks download of Highly Confidential files) | 4, *planned* |
 
 Every policy starts in report-only mode. The groups that CA policies rely on (`sg-breakglass`,
 `sg-admins`) sit in the restricted management administrative unit `AU-CA-Protected`: tenant-wide
@@ -39,24 +45,49 @@ admins, Global Administrator included, cannot change them; only Groups Administr
 the unit (eligible in PIM) can. The deployed policies are exported to
 [`config-exports/entra/`](../config-exports/).
 
-## Intune and Defender
+## Endpoints (stage 3, *planned*)
 | Item | Where |
 | --- | --- |
-| Windows compliance policy: BitLocker, Defender, firewall, minimum OS | Intune: Devices → Compliance |
-| Windows security baseline | Intune: Endpoint security → Security baselines |
-| BitLocker with recovery key in Entra ID | Intune: Endpoint security → Disk encryption |
-| Update ring | Intune: Devices → Windows updates |
-| Windows LAPS | Intune: Endpoint security → Account protection |
+| Windows compliance policy: BitLocker, Defender, firewall, minimum OS, machine risk score from MDE | Intune: Devices → Compliance |
+| BitLocker with recovery key in Entra ID, Defender Antivirus, firewall, security baseline | Intune: Endpoint security |
+| Windows LAPS, password in Entra ID | Intune: Endpoint security → Account protection |
+| Endpoint Privilege Management: elevation settings and rules per file | Intune: Endpoint security → Endpoint Privilege Management |
 | ASR rules, audit then block | Intune: Endpoint security → Attack surface reduction |
-| Defender for Endpoint onboarding of WS02 | Intune: Endpoint security → Endpoint detection and response |
-| Defender for Endpoint onboarding of WS01 | Local script from the Defender portal |
-| Defender for Office 365 preset policy (Standard) | Defender portal: Email & collaboration → Policies & rules |
+| Defender for Endpoint onboarding: WS02 through Intune, WS01 with the local script, DC01 through Defender for Servers (stage 5) | Intune: Endpoint security → EDR; Defender portal |
+| Tamper protection, EDR in block mode, network protection, web content filtering, custom indicators | Defender portal: Settings → Endpoints; Intune |
+| Device groups with RBAC and automation level Full | Defender portal: Settings → Endpoints → Device groups |
+| Managed admin device PAW01: Entra join, own compliance policy, `extensionAttribute1` = `PAW` | Intune; Entra ID device object (Graph) |
 
-## Detections
-| Rule | Table | ATT&CK |
+Windows Update rings, App Control for Business and Windows Hello for Business are deferred as cheap
+after the trial (ADR 0005).
+
+## Mail, data and SaaS (stage 4, *planned*)
+| Item | Where |
+| --- | --- |
+| Preset security policies: Standard for all users, Strict for priority accounts (Finance, admins) | Defender portal: Email & collaboration → Policies & rules |
+| Priority accounts: j.kowalski and admins | Microsoft 365 admin center / Defender portal |
+| Attack simulation training: credential harvest campaign, assigned training | Defender portal: Email & collaboration → Attack simulation training |
+| User reported messages to Defender | Defender portal: Settings → Email & collaboration |
+| DMARC for `lab.<domain>`: `p=none` → `p=quarantine` after reviewing reports | Cloudflare DNS |
+| Sensitivity labels: Public, General, Confidential, Highly Confidential (encryption), default label | Purview: Information Protection |
+| DLP: Poland national ID (PESEL), IBAN, payment cards; Exchange, SharePoint, OneDrive, Teams, devices; simulation first | Purview: Data loss prevention |
+| Endpoint DLP device onboarding (through MDE) | Purview: Settings → Device onboarding |
+| Cloud Discovery from MDE, unsanctioned apps blocked by network protection | Defender portal: Cloud apps |
+| Microsoft 365 app connector, activity policies, app governance for OAuth apps | Defender portal: Cloud apps |
+| Session policy: block download of Highly Confidential files on non-compliant devices (with CA012) | Defender portal: Cloud apps → Policies |
+
+## Detections (stage 6, *planned*)
+| Rule | Source | ATT&CK |
 | --- | --- | --- |
-| Break-glass account sign-in | SigninLogs | T1078.004 |
-| Many failed sign-ins followed by a success | SigninLogs | T1110 |
-| PowerShell download cradle (IEX, DownloadString) | DeviceProcessEvents | T1059.001 |
-| New Run key persistence | DeviceRegistryEvents | T1547.001 |
-| PIM role activation outside working hours | AuditLogs | T1078.004 |
+| Break-glass account sign-in | `SigninLogs` | T1078.004 |
+| PIM role activation outside working hours | `AuditLogs` | T1078.004 |
+| Consent request or new consent to an OAuth app | `AuditLogs` | T1528 |
+| Many failed sign-ins followed by a success | `SigninLogs` | T1110 |
+| PowerShell download cradle (IEX, DownloadString) | `DeviceProcessEvents` (custom detection) | T1059.001 |
+| New Run key persistence | `DeviceRegistryEvents` (custom detection) | T1547.001 |
+| Member added to a privileged AD group | `SecurityEvent` from DC01 | T1098 |
+| Cloud Sync job in quarantine | `AuditLogs` or `AADProvisioningLogs` (source to verify) | Health, no technique |
+
+Every rule gets a description, an Atomic Red Team or manual test and its result. A watchlist of
+Tier 0 accounts and UEBA support the identity rules; playbooks answer the break-glass rule and
+compromised accounts (with approval).

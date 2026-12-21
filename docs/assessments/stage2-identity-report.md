@@ -93,23 +93,27 @@ Every policy excludes `sg-breakglass`; a custom Maester test ([`tests/maester/Br
 
 | Finding (source) | Decision | Reason |
 | --- | --- | --- |
-| Permanent Global Administrator, accounts excluded from CA (CIS 5.3.1, CISA 7.4/7.5, DISA V-270335, ASD 1649, MT.1036, Entra recommendations on admin MFA and legacy auth) | Accepted | Two break-glass accounts follow Microsoft's emergency access guidance: cloud-only, passkeys on two hardware keys, excluded from CA, group protected by a restricted AU, exclusion tested by Maester, sign-ins alerted in Sentinel (stage 4) |
+| Permanent Global Administrator, accounts excluded from CA (CIS 5.3.1, CISA 7.4/7.5, DISA V-270335, ASD 1649, MT.1036, Entra recommendations on admin MFA and legacy auth) | Accepted | Two break-glass accounts follow Microsoft's emergency access guidance: cloud-only, passkeys on two hardware keys, excluded from CA, group protected by a restricted AU, exclusion tested by Maester, sign-ins alerted in Sentinel (stage 6) |
 | High-risk users and sign-ins are not blocked (CISA 2.1, 2.3) | By design | MFA and risk remediation instead of a block, as Microsoft recommends; remediation relies on password writeback |
 | Phishing-resistant MFA not enforced for all users (CISA 3.1, ASD 1872) | By design | Required for admins; users have Authenticator push with number matching and can register passkeys |
 | FIDO2 attestation not enforced globally (EIDSCA AF03, ZTA) | Tool limitation | Enforced in the admin passkey profile; synced passkeys for users cannot be attested |
 | Security info registration not limited to a trusted location (MT.1011) | By design | No trusted network: the admin works over a shared commercial VPN; CA009 requires MFA instead |
-| Global Administrator ratio, approval for activation, PAW, tenant restrictions v2, outbound cross-tenant settings (ZTA) | Lab limitation | One administrator, no proxy infrastructure |
+| Global Administrator ratio, approval for activation, PAW, tenant restrictions v2, outbound cross-tenant settings (ZTA) | Lab limitation | One administrator, no proxy infrastructure; a managed admin device (PAW01) is planned in stage 3 |
 | PIM for Intune Administrator: "MFA on activation" (ZTA 51016) | Tool limitation | Activation requires authentication context `c1`, which is stronger; PIM offers MFA and authentication context as alternatives |
 | Microsoft Graph Command Line Tools without owner (ZTA) | Accepted | Microsoft first-party app with delegated consent only; an owner would add a credential path |
 | Admin with mailbox and permanent role (MT.1028) | Tool limitation | The test treats a role activated in PIM as permanent; the account has no Exchange recipient |
-| RMS not excluded from CA (ZTA 35001) | Stage 3 | Relevant once message encryption is used with external recipients |
-| Device compliance, ASR, BitLocker, App Control, patching, token protection, CA010 enforcement (Maester MT.1014, MT.1123, MT.1178–MT.1179, ASD) | Stage 3 | Intune and Defender for Endpoint |
-| Defender for Office impersonation and anti-spam settings (Secure Score, about 21 percentage points) | Stage 3 | Preset security policies and an Exchange hardening script |
+| RMS not excluded from CA (ZTA 35001) | Stage 4 | Decided together with sensitivity labels that encrypt content |
+| Device compliance, ASR, BitLocker, App Control, patching, token protection, CA010 enforcement (Maester MT.1014, MT.1123, MT.1178–MT.1179, ASD) | Stage 3 | Intune and Defender for Endpoint; App Control, update rings and token protection are deferred as cheap after the trial ([ADR 0005](../decisions/0005-trial-scope-and-cost-model.md)) |
+| Defender for Office impersonation and anti-spam settings (Secure Score, about 21 percentage points) | Stage 4 | Preset security policies and an Exchange hardening script |
 | Diagnostic settings test errored (ZTA 21860) | Tool limitation | Global Reader cannot read the setting; logs reach Sentinel, see [`kql/hunting/data-sources-health.kql`](../../kql/hunting/data-sources-health.kql) |
 
 ## Next steps
-1. Stage 3: Intune compliance and CA007, Defender for Endpoint with ASR in audit first, LAPS, Windows Hello for Business, Defender for Office preset policies, CA010 enforcement.
-2. Stage 4: Sentinel analytics rules for break-glass sign-ins, PIM activations outside working hours, consent requests and Cloud Sync quarantine; honeytoken test.
-3. Re-run Maester and ZTA after stage 3 with the same versions and only Global Reader active.
+1. Stage 3, endpoints: Intune compliance and CA007, CA010 enforcement, Windows LAPS, Endpoint Privilege Management, Defender for Endpoint configuration, ASR in audit first, a managed admin device (PAW01).
+2. Stage 4, mail, data and SaaS: Defender for Office 365 preset policies and attack simulation, Purview labels and DLP, Defender for Cloud Apps.
+3. Stage 5, Azure and servers: Defender for Cloud, Azure Arc for DC01 (Defender for Endpoint and the MDI sensor v3), hub-spoke network.
+4. Stage 6, detections and SOAR: rules for break-glass sign-ins, PIM activations outside working hours, consent requests and Cloud Sync quarantine; honeytoken test; playbooks.
+5. Re-run Maester and ZTA before the trial ends, with the same versions and only Global Reader active.
+
+The stage order follows cost after the trial ([ADR 0005](../decisions/0005-trial-scope-and-cost-model.md)).
 
 The [control map](stage2-control-map.md) lists each control with its minimum license, the option for a Microsoft 365 E3 customer, the Zero Trust principle and the NIS2 Article 21 measure it supports.
