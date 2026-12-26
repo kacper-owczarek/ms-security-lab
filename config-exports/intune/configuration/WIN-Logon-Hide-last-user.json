@@ -1,0 +1,12 @@
+{
+  "name": "WIN - Logon - Hide last user",
+  "description": "",
+  "template": "",
+  "technologies": "mdm",
+  "assignments": [
+    "include: sg-admins"
+  ],
+  "settings": {
+    "device_vendor_msft_policy_config_localpoliciessecurityoptions_interactivelogon_donotdisplaylastsignedin": "1"
+  }
+}

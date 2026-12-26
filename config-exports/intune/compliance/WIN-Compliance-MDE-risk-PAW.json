@@ -1,0 +1,36 @@
+{
+  "name": "WIN - Compliance - MDE risk - PAW",
+  "description": null,
+  "type": "windows10CompliancePolicy",
+  "assignments": [
+    "include: sg-admins"
+  ],
+  "settings": {
+    "activeFirewallRequired": false,
+    "antiSpywareRequired": false,
+    "antivirusRequired": false,
+    "bitLockerEnabled": false,
+    "codeIntegrityEnabled": false,
+    "configurationManagerComplianceRequired": false,
+    "defenderEnabled": false,
+    "deviceThreatProtectionEnabled": true,
+    "deviceThreatProtectionRequiredSecurityLevel": "low",
+    "earlyLaunchAntiMalwareDriverEnabled": false,
+    "firmwareProtectionEnabled": false,
+    "kernelDmaProtectionEnabled": false,
+    "memoryIntegrityEnabled": false,
+    "passwordBlockSimple": false,
+    "passwordRequired": false,
+    "passwordRequiredToUnlockFromIdle": false,
+    "passwordRequiredType": "deviceDefault",
+    "requireHealthyDeviceReport": false,
+    "rtpEnabled": false,
+    "secureBootEnabled": false,
+    "signatureOutOfDate": false,
+    "storageRequireEncryption": false,
+    "tpmRequired": false,
+    "validOperatingSystemBuildRanges": [],
+    "virtualizationBasedSecurityEnabled": false,
+    "wslDistributions": []
+  }
+}

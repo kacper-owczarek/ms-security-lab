@@ -1,0 +1,23 @@
+{
+  "name": "WIN - LAPS - Entra",
+  "description": "",
+  "template": "Local admin password solution (Windows LAPS) Version 1",
+  "technologies": "mdm",
+  "assignments": [
+    "include: sg-admins",
+    "include: sg-lab-users"
+  ],
+  "settings": {
+    "device_vendor_msft_laps_policies_backupdirectory": "1",
+    "device_vendor_msft_laps_policies_passwordagedays_aad": 7,
+    "device_vendor_msft_laps_policies_passwordcomplexity": "8",
+    "device_vendor_msft_laps_policies_passphraselength": 6,
+    "device_vendor_msft_laps_policies_postauthenticationactions": "3",
+    "device_vendor_msft_laps_policies_automaticaccountmanagementenabled": "true",
+    "device_vendor_msft_laps_policies_automaticaccountmanagementrandomizename": "false",
+    "device_vendor_msft_laps_policies_automaticaccountmanagementtarget": "1",
+    "device_vendor_msft_laps_policies_automaticaccountmanagementnameorprefix": "lapsadmin",
+    "device_vendor_msft_laps_policies_automaticaccountmanagementenableaccount": "true",
+    "device_vendor_msft_laps_policies_postauthenticationresetdelay": 1
+  }
+}

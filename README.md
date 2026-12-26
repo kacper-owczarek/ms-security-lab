@@ -68,8 +68,8 @@ flowchart LR
 | Stage | Content | Status |
 | --- | --- | --- |
 | 0 | Repo, on-prem AD lab, Terraform pipeline, tenant plan, AD assessment | Done |
-| 1 | Tenant and Sentinel | In progress |
-| 2 | Identity: Cloud Sync, Conditional Access, PIM, MDI, assessment before and after | In progress |
+| 1 | Tenant and Sentinel | Done |
+| 2 | Identity: Cloud Sync, Conditional Access, PIM, MDI, assessment before and after | Done |
 | 3 | Endpoints: Intune, Windows LAPS, Endpoint Privilege Management, Defender for Endpoint, ASR, managed admin device | In progress |
 | 4 | Mail, data and SaaS: Defender for Office 365, Purview, Defender for Cloud Apps | Planned |
 | 5 | Azure and servers: Defender for Cloud, Azure Arc, hub-spoke network, Bastion, Azure Firewall | Planned |
@@ -82,9 +82,10 @@ period provides come first, cheap ones later ([ADR 0005](docs/decisions/0005-tri
 ## Results
 - [Active Directory assessment – PingCastle (risk score 50 → 10)](docs/assessments/pingcastle.md)
 - [Stage 2 identity hardening report (Maester 24% → 51% on the same tests, Entra ID 29% → 64%)](docs/assessments/stage2-identity-report.md) and [control map with licensing and NIS2](docs/assessments/stage2-control-map.md)
+- [Stage 3 endpoint hardening report](docs/assessments/stage3-endpoint-report.md)
 - [Tenant baseline before hardening](docs/assessments/tenant-baseline.md)
 - [Tenant design: accounts, groups, Conditional Access, endpoints, data, detections](docs/tenant-plan.md)
-- [Deployed Entra ID configuration, sanitized export](config-exports/)
+- [Deployed Entra ID and Intune configuration, sanitized export](config-exports/)
 - [Microsoft Sentinel data sources and cost controls](docs/sentinel-costs.md)
 - [Break-glass runbook](docs/runbooks/break-glass.md)
 

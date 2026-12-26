@@ -1,0 +1,14 @@
+{
+  "name": "WIN - EDR - Onboarding",
+  "description": "",
+  "template": "Endpoint detection and response Version 1",
+  "technologies": "mdm,microsoftSense",
+  "assignments": [
+    "include: sg-admins",
+    "include: sg-lab-users"
+  ],
+  "settings": {
+    "device_vendor_msft_windowsadvancedthreatprotection_configurationtype": "autofromconnector",
+    "device_vendor_msft_windowsadvancedthreatprotection_onboarding_fromconnector": "<redacted>"
+  }
+}
