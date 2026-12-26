@@ -30,11 +30,11 @@ flowchart LR
     DC01["DC01 (Tier 0): AD DS, DNS, DHCP<br/>Cloud Sync agent, MDI sensor"]
     WS01["WS01: office PC<br/>domain-joined, GPO, LAPS in AD"]
     WS02["WS02: developer laptop<br/>Entra-joined, Intune"]
-    PAW01["PAW01: managed admin device<br/>Entra-joined, Intune"]:::planned
+    PAW01["PAW01: managed admin device<br/>Entra-joined, Intune"]
   end
   subgraph M365["Microsoft 365 E5 tenant"]
     ENTRA["Entra ID<br/>CA, PIM, ID Protection"]
-    INTUNE["Intune<br/>compliance, LAPS, EPM"]:::planned
+    INTUNE["Intune<br/>compliance, LAPS"]
     XDR["Defender XDR<br/>MDE, MDI, MDO, MDA"]
     PURVIEW["Purview<br/>labels, DLP"]:::planned
   end
@@ -51,7 +51,7 @@ flowchart LR
   DC01 -.->|"Arc"| T0
   WS01 -- "MDE" --> XDR
   WS02 -- "Entra join" --> INTUNE
-  PAW01 -.->|"admin sign-ins only"| ENTRA
+  PAW01 -- "admin sign-ins only" --> ENTRA
   NET --- APP
   T0 -.->|"Defender for Servers"| MDC
   APP -.->|"Defender for Servers"| MDC
@@ -70,7 +70,7 @@ flowchart LR
 | 0 | Repo, on-prem AD lab, Terraform pipeline, tenant plan, AD assessment | Done |
 | 1 | Tenant and Sentinel | In progress |
 | 2 | Identity: Cloud Sync, Conditional Access, PIM, MDI, assessment before and after | In progress |
-| 3 | Endpoints: Intune, Windows LAPS, Endpoint Privilege Management, Defender for Endpoint, ASR, managed admin device | Planned |
+| 3 | Endpoints: Intune, Windows LAPS, Endpoint Privilege Management, Defender for Endpoint, ASR, managed admin device | In progress |
 | 4 | Mail, data and SaaS: Defender for Office 365, Purview, Defender for Cloud Apps | Planned |
 | 5 | Azure and servers: Defender for Cloud, Azure Arc, hub-spoke network, Bastion, Azure Firewall | Planned |
 | 6 | Simulations, detections and SOAR | Planned |
@@ -86,6 +86,7 @@ period provides come first, cheap ones later ([ADR 0005](docs/decisions/0005-tri
 - [Tenant design: accounts, groups, Conditional Access, endpoints, data, detections](docs/tenant-plan.md)
 - [Deployed Entra ID configuration, sanitized export](config-exports/)
 - [Microsoft Sentinel data sources and cost controls](docs/sentinel-costs.md)
+- [Break-glass runbook](docs/runbooks/break-glass.md)
 
 ## Design decisions
 See [docs/decisions](docs/decisions/).
@@ -99,7 +100,7 @@ Raw evidence stays in `evidence/raw/`, which is git-ignored.
 - Git over SSH with `ed25519-sk` keys that never leave the security key; every push needs PIN and touch.
 - My commits are signed with the same hardware key; merge commits are signed by GitHub. All show as Verified.
 - Branch ruleset on `main`: pull requests only, signed commits required, no force pushes or deletions,
-  `validate` (Terraform fmt and validate, Checkov) required on every pull request.
+  `validate` (Terraform fmt and validate, Checkov) and `plan` required on every pull request.
 - Azure deployments use OIDC federation with two identities: `plan` is read-only, `apply` runs only
   from `main` after manual approval in the `lab` environment ([ADR 0002](docs/decisions/0002-oidc-workload-identity-federation.md)).
 - Actions are pinned to commit SHAs; Dependabot proposes updates.

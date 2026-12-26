@@ -31,7 +31,7 @@ invented. Items marked *planned* belong to stages that have not started yet.
 | `j.kowalski` | Finance: invoices and bank transfers | Priority account in Defender for Office 365, DLP for IBAN and card numbers, BEC phishing simulation |
 | `a.nowak` | Customer support: works with customers' payroll data | Highly Confidential label with encryption on data exports, DLP for PESEL numbers, passkey sign-in for a standard user |
 | `t.cel` | Software developer, works remotely on WS02 | Intune compliance, Endpoint Privilege Management for developer tools, discovery of shadow IT and AI tools |
-| `kacper.admin` | IT and security, cloud administrator | Just-in-time roles in PIM, phishing-resistant MFA, admin work from the managed device PAW01 (planned) |
+| `kacper.admin` | IT and security, cloud administrator | Just-in-time roles in PIM, phishing-resistant MFA, admin work from the managed device PAW01 only |
 | `adm-kacper` | Active Directory administrator (Tier 0) | Signs in to DC01 only, never synchronized |
 | `bg-01`, `bg-02` | Emergency access | Excluded from Conditional Access, every sign-in raises an alert |
 
@@ -44,9 +44,9 @@ simulations. Workload identities: the pipeline's `plan` and `apply` apps, the Cl
 | Asset | Role | Management and protection |
 | --- | --- | --- |
 | DC01 | Domain controller from the first office: DNS, DHCP, Cloud Sync agent (Tier 0) | Defender for Identity sensor; planned: Azure Arc in monitor mode, Defender for Servers P2 (Defender for Endpoint), MDI sensor v3 |
-| WS01 | Office PC in Finance, still domain-joined | Group Policy, Windows LAPS in AD; planned: Defender for Endpoint, ASR |
-| WS02 | Developer laptop, remote work | Planned: Entra join, Intune compliance, BitLocker, Windows LAPS in Entra ID, EPM, Defender for Endpoint, ASR |
-| PAW01 | Managed admin device (planned) | Entra join, Intune compliance; admins reach admin portals only from it (CA007, optionally CA011) |
+| WS01 | Office PC in Finance, still domain-joined | Group Policy, Windows LAPS in AD, Defender for Endpoint; planned: ASR |
+| WS02 | Developer laptop, remote work | Entra join, Intune compliance, BitLocker, Windows LAPS in Entra ID, Defender for Endpoint, ASR in audit; planned: EPM |
+| PAW01 | Managed admin device | Entra join, Intune compliance; admins reach admin portals only from it (CA007, optionally CA011) |
 | `vm-app-01` | Internal support tool in Azure that produces customer data exports (planned) | Linux, no public IP, Bastion, Defender for Servers P2, logs through Azure Monitor Agent |
 
 ## Data and applications
@@ -79,7 +79,7 @@ elsewhere. It is a small landing zone ([ADR 0006](decisions/0006-azure-landing-z
 - **Tier 1:** the Azure subscription and its VMs, Security, Intune and Exchange Administrator roles,
   the pipeline's `apply` identity.
 - **Tier 2:** WS01, WS02, user accounts and their data.
-- Admins work from the managed device PAW01 (planned, stage 3). Full privileged access workstations
+- Admins work from the managed device PAW01. Full privileged access workstations
   are common in large and regulated organizations; a company of this size usually relies on separate
   admin accounts, PIM, phishing-resistant MFA and admin access from a managed device, with a jump
   host or Cloud PC for Tier 0 work. The host PC is never joined to the lab tenant.
