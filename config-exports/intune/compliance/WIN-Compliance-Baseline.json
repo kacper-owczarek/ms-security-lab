@@ -1,0 +1,38 @@
+{
+  "name": "WIN - Compliance - Baseline",
+  "description": null,
+  "type": "windows10CompliancePolicy",
+  "assignments": [
+    "include: sg-admins",
+    "include: sg-lab-users"
+  ],
+  "settings": {
+    "activeFirewallRequired": true,
+    "antiSpywareRequired": true,
+    "antivirusRequired": true,
+    "bitLockerEnabled": false,
+    "codeIntegrityEnabled": false,
+    "configurationManagerComplianceRequired": false,
+    "defenderEnabled": true,
+    "deviceThreatProtectionEnabled": false,
+    "deviceThreatProtectionRequiredSecurityLevel": "unavailable",
+    "earlyLaunchAntiMalwareDriverEnabled": false,
+    "firmwareProtectionEnabled": false,
+    "kernelDmaProtectionEnabled": false,
+    "memoryIntegrityEnabled": false,
+    "osMinimumVersion": "10.0.26100",
+    "passwordBlockSimple": false,
+    "passwordRequired": false,
+    "passwordRequiredToUnlockFromIdle": false,
+    "passwordRequiredType": "deviceDefault",
+    "requireHealthyDeviceReport": false,
+    "rtpEnabled": true,
+    "secureBootEnabled": true,
+    "signatureOutOfDate": false,
+    "storageRequireEncryption": true,
+    "tpmRequired": true,
+    "validOperatingSystemBuildRanges": [],
+    "virtualizationBasedSecurityEnabled": false,
+    "wslDistributions": []
+  }
+}

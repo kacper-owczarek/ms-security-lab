@@ -1,0 +1,15 @@
+{
+  "name": "WIN - EPM - Settings",
+  "description": "",
+  "template": "Elevation settings policy Version 1",
+  "technologies": "mdm,endpointPrivilegeManagement",
+  "assignments": [
+    "include: sg-dev-baseline-pilot"
+  ],
+  "settings": {
+    "device_vendor_msft_policy_elevationclientsettings_enableepm": "1",
+    "device_vendor_msft_policy_elevationclientsettings_senddata": "1",
+    "device_vendor_msft_policy_elevationclientsettings_reportingscope": "2",
+    "device_vendor_msft_policy_elevationclientsettings_defaultelevationresponse": "2"
+  }
+}

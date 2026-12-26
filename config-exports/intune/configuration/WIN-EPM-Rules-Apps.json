@@ -1,0 +1,24 @@
+{
+  "name": "WIN - EPM - Rules - Apps",
+  "description": "Policy is based on support request",
+  "template": "Elevation rules policy Version 1",
+  "technologies": "endpointPrivilegeManagement",
+  "assignments": [
+    "include: sg-dev-baseline-pilot"
+  ],
+  "settings": {
+    "device_vendor_msft_policy_privilegemanagement_elevationrules_{elevationrulename}": [
+      {
+        "device_vendor_msft_policy_privilegemanagement_elevationrules_{elevationrulename}_appliesto": "device_vendor_msft_policy_privilegemanagement_elevationrules_{elevationrulename}_allusers",
+        "device_vendor_msft_policy_privilegemanagement_elevationrules_{elevationrulename}_filehash": "9B697F65ECC2D9B0152F5EE96D72DDE522A7827690349D9307935DACF40F42EC",
+        "device_vendor_msft_policy_privilegemanagement_elevationrules_{elevationrulename}_ruletype": "device_vendor_msft_policy_privilegemanagement_elevationrules_{elevationrulename}_self",
+        "device_vendor_msft_policy_privilegemanagement_elevationrules_{elevationrulename}_ruletype_validation": [
+          "0"
+        ],
+        "device_vendor_msft_policy_privilegemanagement_elevationrules_{elevationrulename}_childprocessbehavior": "device_vendor_msft_policy_privilegemanagement_elevationrules_{elevationrulename}_allowrunelevatedrulerequired",
+        "device_vendor_msft_policy_privilegemanagement_elevationrules_{elevationrulename}_name": "7z2606-x64.exe rule",
+        "device_vendor_msft_policy_privilegemanagement_elevationrules_{elevationrulename}_filename": "7z2606-x64.exe"
+      }
+    ]
+  }
+}

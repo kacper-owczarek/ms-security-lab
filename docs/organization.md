@@ -44,9 +44,9 @@ simulations. Workload identities: the pipeline's `plan` and `apply` apps, the Cl
 | Asset | Role | Management and protection |
 | --- | --- | --- |
 | DC01 | Domain controller from the first office: DNS, DHCP, Cloud Sync agent (Tier 0) | Defender for Identity sensor; planned: Azure Arc in monitor mode, Defender for Servers P2 (Defender for Endpoint), MDI sensor v3 |
-| WS01 | Office PC in Finance, still domain-joined | Group Policy, Windows LAPS in AD, Defender for Endpoint; planned: ASR |
-| WS02 | Developer laptop, remote work | Entra join, Intune compliance, BitLocker, Windows LAPS in Entra ID, Defender for Endpoint, ASR in audit; planned: EPM |
-| PAW01 | Managed admin device | Entra join, Intune compliance; admins reach admin portals only from it (CA007, optionally CA011) |
+| WS01 | Office PC in Finance, still domain-joined | Group Policy, Windows LAPS in AD, Defender for Endpoint; antivirus, ASR and firewall policies through Defender security settings management |
+| WS02 | Developer laptop, remote work | Entra join, Intune compliance, BitLocker, Windows LAPS in Entra ID, security baseline, Defender for Endpoint, ASR, Endpoint Privilege Management |
+| PAW01 | Managed admin device | Entra join, Intune compliance, security baseline, no Endpoint Privilege Management; admins reach admin portals only from it (CA007, optionally CA011) |
 | `vm-app-01` | Internal support tool in Azure that produces customer data exports (planned) | Linux, no public IP, Bastion, Defender for Servers P2, logs through Azure Monitor Agent |
 
 ## Data and applications

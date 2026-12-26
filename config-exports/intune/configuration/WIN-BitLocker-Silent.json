@@ -1,0 +1,23 @@
+{
+  "name": "WIN - BitLocker - Silent",
+  "description": "",
+  "template": "BitLocker Version 1",
+  "technologies": "mdm",
+  "assignments": [
+    "include: sg-admins",
+    "include: sg-lab-users"
+  ],
+  "settings": {
+    "device_vendor_msft_bitlocker_requiredeviceencryption": "1",
+    "device_vendor_msft_bitlocker_allowwarningforotherdiskencryption": "0",
+    "device_vendor_msft_bitlocker_allowstandarduserencryption": "1",
+    "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions": "1",
+    "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_osactivedirectorybackup_name": "1",
+    "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_osrecoverypasswordusagedropdown_name": "2",
+    "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_oshiderecoverypage_name": "0",
+    "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_osallowdra_name": "1",
+    "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_osrecoverykeyusagedropdown_name": "2",
+    "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_osactivedirectorybackupdropdown_name": "1",
+    "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_osrequireactivedirectorybackup_name": "1"
+  }
+}

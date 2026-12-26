@@ -1,0 +1,32 @@
+{
+  "name": "WIN - Defender AV - Baseline",
+  "description": "",
+  "template": "Microsoft Defender Antivirus Version 1",
+  "technologies": "mdm,microsoftSense",
+  "assignments": [
+    "include: sg-admins",
+    "include: sg-dev-mde-managed",
+    "include: sg-lab-users"
+  ],
+  "settings": {
+    "device_vendor_msft_policy_config_defender_allowcloudprotection": "1",
+    "device_vendor_msft_policy_config_defender_allowrealtimemonitoring": "1",
+    "device_vendor_msft_policy_config_defender_allowbehaviormonitoring": "1",
+    "device_vendor_msft_policy_config_defender_allowonaccessprotection": "1",
+    "device_vendor_msft_policy_config_defender_allowscriptscanning": "1",
+    "device_vendor_msft_policy_config_defender_allowioavprotection": "1",
+    "device_vendor_msft_policy_config_defender_allowarchivescanning": "1",
+    "device_vendor_msft_policy_config_defender_allowemailscanning": "1",
+    "device_vendor_msft_policy_config_defender_puaprotection": "1",
+    "device_vendor_msft_policy_config_defender_cloudblocklevel": "2",
+    "device_vendor_msft_policy_config_defender_cloudextendedtimeout": 50,
+    "device_vendor_msft_policy_config_defender_submitsamplesconsent": "1",
+    "device_vendor_msft_policy_config_defender_enablenetworkprotection": "1",
+    "device_vendor_msft_defender_configuration_disablelocaladminmerge": "1",
+    "device_vendor_msft_defender_configuration_hideexclusionsfromlocalusers": "1",
+    "device_vendor_msft_defender_configuration_hideexclusionsfromlocaladmins": "1",
+    "device_vendor_msft_policy_config_defender_signatureupdateinterval": 4,
+    "device_vendor_msft_defender_configuration_enablefilehashcomputation": "1",
+    "device_vendor_msft_policy_config_defender_allowfullscanremovabledrivescanning": "1"
+  }
+}

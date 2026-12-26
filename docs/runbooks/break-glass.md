@@ -88,8 +88,8 @@ The alert on break-glass sign-ins is planned for stage 6. Until then, these quer
 | Date | Account | Reason | Result |
 | --- | --- | --- | --- |
 | 2026-12-18 | bg-01 | Test | Signed in with a passkey, visible in `SigninLogs` |
-
-Still to do: `bg-02`, and a test after CA007 was turned on (2026-12-24).
+| 2026-12-26 | bg-01 | Test after CA007 was turned on | Signed in from an unmanaged computer; `kacper.admin` was blocked there |
+| 2026-12-26 | bg-02 | Test after CA007 was turned on | Signed in from an unmanaged computer with the second key |
 
 ## Normal admin access, for comparison
 - `kacper.admin` works on PAW01 only (CA007), with a security key (CA003).

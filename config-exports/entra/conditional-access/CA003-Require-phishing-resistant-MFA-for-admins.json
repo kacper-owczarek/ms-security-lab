@@ -2,7 +2,6 @@
   "templateId": "76c03f19-ea37-4656-a772-a183b4ddb81d",
   "displayName": "CA003 - Require phishing-resistant MFA for admins",
   "state": "enabled",
-  "sessionControls": null,
   "conditions": {
     "userRiskLevels": [],
     "signInRiskLevels": [],
@@ -104,6 +103,20 @@
         "x509CertificateMultiFactor"
       ],
       "combinationConfigurations": []
+    }
+  },
+  "sessionControls": {
+    "disableResilienceDefaults": null,
+    "applicationEnforcedRestrictions": null,
+    "cloudAppSecurity": null,
+    "persistentBrowser": null,
+    "secureSignInSession": null,
+    "signInFrequency": {
+      "value": 8,
+      "type": "hours",
+      "authenticationType": "primaryAndSecondaryAuthentication",
+      "frequencyInterval": "timeBased",
+      "isEnabled": true
     }
   }
 }

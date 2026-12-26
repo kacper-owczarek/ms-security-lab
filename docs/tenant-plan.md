@@ -45,14 +45,17 @@ admins, Global Administrator included, cannot change them; only Groups Administr
 the unit (eligible in PIM) can. The deployed policies are exported to
 [`config-exports/entra/`](../config-exports/).
 
-## Endpoints (stage 3, *planned*)
+## Endpoints (stage 3)
+Deployed policies: [`config-exports/intune/`](../config-exports/), decisions and test results:
+[stage 3 report](assessments/stage3-endpoint-report.md).
+
 | Item | Where |
 | --- | --- |
 | Windows compliance policy: BitLocker, Defender, firewall, minimum OS, machine risk score from MDE | Intune: Devices → Compliance |
 | BitLocker with recovery key in Entra ID, Defender Antivirus, firewall, security baseline | Intune: Endpoint security |
 | Windows LAPS, password in Entra ID | Intune: Endpoint security → Account protection |
 | Endpoint Privilege Management: elevation settings and rules per file | Intune: Endpoint security → Endpoint Privilege Management |
-| ASR rules, audit then block | Intune: Endpoint security → Attack surface reduction |
+| ASR rules: three in block, the others in audit until the simulations in stage 6 | Intune: Endpoint security → Attack surface reduction |
 | Defender for Endpoint onboarding: WS02 through Intune, WS01 with the local script, DC01 through Defender for Servers (stage 5) | Intune: Endpoint security → EDR; Defender portal |
 | Tamper protection, EDR in block mode, network protection, web content filtering, custom indicators | Defender portal: Settings → Endpoints; Intune |
 | Device groups with RBAC and automation level Full | Defender portal: Settings → Endpoints → Device groups |

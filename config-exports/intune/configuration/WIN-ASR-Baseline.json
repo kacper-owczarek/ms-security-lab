@@ -1,0 +1,36 @@
+{
+  "name": "WIN - ASR - Baseline",
+  "description": "",
+  "template": "Attack Surface Reduction Rules Version 1",
+  "technologies": "mdm,microsoftSense",
+  "assignments": [
+    "include: sg-admins",
+    "include: sg-dev-mde-managed",
+    "include: sg-lab-users"
+  ],
+  "settings": {
+    "device_vendor_msft_policy_config_defender_attacksurfacereductionrules": [
+      {
+        "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockadobereaderfromcreatingchildprocesses": "audit",
+        "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockallofficeapplicationsfromcreatingchildprocesses": "audit",
+        "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockexecutablecontentfromemailclientandwebmail": "audit",
+        "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockexecutablefilesrunningunlesstheymeetprevalenceagetrustedlistcriterion": "audit",
+        "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockexecutionofpotentiallyobfuscatedscripts": "audit",
+        "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockjavascriptorvbscriptfromlaunchingdownloadedexecutablecontent": "audit",
+        "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockofficeapplicationsfromcreatingexecutablecontent": "audit",
+        "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockofficeapplicationsfrominjectingcodeintootherprocesses": "audit",
+        "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockofficecommunicationappfromcreatingchildprocesses": "audit",
+        "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockprocesscreationsfrompsexecandwmicommands": "audit",
+        "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockuntrustedunsignedprocessesthatrunfromusb": "audit",
+        "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockwin32apicallsfromofficemacros": "audit",
+        "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_useadvancedprotectionagainstransomware": "audit",
+        "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockuseofcopiedorimpersonatedsystemtools": "audit",
+        "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockrebootingmachineinsafemode": "audit",
+        "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockcredentialstealingfromwindowslocalsecurityauthoritysubsystem": "block",
+        "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockpersistencethroughwmieventsubscription": "block",
+        "device_vendor_msft_policy_config_defender_attacksurfacereductionrules_blockabuseofexploitedvulnerablesigneddrivers": "block"
+      }
+    ],
+    "device_vendor_msft_policy_config_defender_enablecontrolledfolderaccess": "2"
+  }
+}
