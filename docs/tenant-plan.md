@@ -8,7 +8,7 @@ Items in stages that have not started are marked *planned*.
 ## Accounts
 | Account | Type | Roles | Sign-in | Notes |
 | --- | --- | --- | --- | --- |
-| `bg-01@<tenant>.onmicrosoft.com` | Cloud-only, emergency access | Global Administrator, permanent active | Passkeys on both security keys; long password stored offline | Excluded from every CA policy; each sign-in raises an alert |
+| `bg-01@<tenant>.onmicrosoft.com` | Cloud-only, emergency access | Global Administrator, permanent active | Passkeys on both security keys; long password stored offline | Excluded from every CA policy; alert on every sign-in *planned* (stage 6); [runbook](runbooks/break-glass.md) |
 | `bg-02@<tenant>.onmicrosoft.com` | Cloud-only, emergency access | Global Administrator, permanent active | As above | As above |
 | `kacper.admin@<domain>` | Cloud-only admin | Eligible in PIM: Global, Security, Intune, Exchange, Hybrid Identity Administrator and Global Reader (for assessments); Groups Administrator scoped to `AU-CA-Protected` | Passkey on the primary key, backup on the second key | Member of `sg-admins`; E5 license without Exchange Online |
 | `tenant-owner@<tenant>.onmicrosoft.com` | Trial sign-up account, renamed | Billing roles only | Sign-in blocked | Billing administration moved to kacper.admin |
@@ -32,10 +32,10 @@ Items in stages that have not started are marked *planned*.
 | CA004 | Sign-in risk medium or high | All users − sg-breakglass | All resources | Sign-in risk: medium, high | MFA strength, sign-in frequency every time | 2 |
 | CA005 | User risk high | All users − sg-breakglass | All resources | User risk: high | Require risk remediation | 2 |
 | CA006 | PIM activation step-up | All users − sg-breakglass | Authentication context c1 | None | Phishing-resistant MFA, sign-in frequency every time | 2 |
-| CA007 | Require compliant device for admins | sg-admins and admin directory roles − sg-breakglass | All resources | None | Require compliant device | 3, *planned* |
+| CA007 | Require compliant device for admins | sg-admins and admin directory roles − sg-breakglass | All resources | None | Require compliant device | 3, on since 2026-12-24 |
 | CA008 | Block device code flow | All users − sg-breakglass | All resources | Authentication flows: device code flow | Block | 2, added after the baseline scan |
 | CA009 | Secure security info registration | All users − sg-breakglass | User action: register security information | None (no trusted location: the admin works over a shared commercial VPN) | Authentication strength: Multifactor authentication; new users register with a TAP | 2, added after the baseline scan |
-| CA010 | Require MFA to register or join devices | All users − sg-breakglass | User action: register or join devices | None | Require MFA | 2 in report-only; on in stage 3, together with the device registration MFA setting turned off |
+| CA010 | Require MFA to register or join devices | All users − sg-breakglass | User action: register or join devices | None | Require MFA | 2 in report-only; on since stage 3, together with the device registration MFA setting turned off |
 | CA011 | Admins only from the managed admin device | sg-admins and admin directory roles − sg-breakglass | All resources | Filter for devices: exclude devices with `extensionAttribute1` = `PAW` | Block | 3, *optional* (PAW01) |
 | CA012 | Session control on non-compliant devices | sg-lab-users − sg-breakglass | Office 365 | Filter for devices: `isCompliant` is not true | Session: Conditional Access App Control (Defender for Cloud Apps policy blocks download of Highly Confidential files) | 4, *planned* |
 
