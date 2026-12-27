@@ -9,7 +9,7 @@ policy through `sg-breakglass`. Use them only for the situations below.
 | --- | --- | --- |
 | Admin device lost, broken or non-compliant | CA007 blocks `kacper.admin` everywhere, "device must be compliant" | [Restore admin device access](#restore-admin-device-access) |
 | Wrong Conditional Access change | Admins or users blocked right after a policy change | [Roll back a policy](#roll-back-a-conditional-access-policy) |
-| Primary and backup passkey of the admin unavailable | CA003 cannot be satisfied | [Give the admin a new passkey](#give-the-admin-a-new-passkey) |
+| Passkeys of the admin deleted or not accepted, security keys still at hand | CA003 cannot be satisfied | [Give the admin a new passkey](#give-the-admin-a-new-passkey) |
 | PIM activation fails | No role can be activated | Sign in with break-glass, fix the PIM role setting or CA006 |
 | No Azure Owner available | `kacper.admin` cannot activate Owner | [Recover the Azure subscription](#recover-the-azure-subscription) |
 
@@ -93,13 +93,16 @@ The alert on break-glass sign-ins is planned for stage 6. Until then, these quer
 
 ## Normal admin access, for comparison
 - `kacper.admin` works on PAW01 only (CA007), with a security key (CA003).
-- Without an active role the Entra admin center is blocked. Activate roles in the Azure portal:
-  PIM → My roles.
+- Without an active role the Entra admin center hides its common pages (home, tenant overview, users),
+  but Privileged Identity Management still opens from the search bar. Activate roles there or in the
+  Azure portal: PIM → My roles.
 - After signing in to Windows with a password, use the key once in Edge. Intune sync and PowerShell
   need it because CA003 covers every resource.
 - Before an assessment (Maester, Zero Trust Assessment) deactivate every role except Global Reader.
 
 ## Lab versus production
-- One person holds both keys; production splits keys and passwords between people and safes.
+- One person holds both keys, and the same two keys carry the passkeys of `kacper.admin` and of both
+  break-glass accounts, so losing both locks out everyone. Production keeps separate keys for emergency
+  access, as Microsoft recommends, and splits keys and passwords between people and safes.
 - One admin device; production keeps at least two, so a false positive does not need break-glass.
 - No on-call rotation; production sends the alert to a monitored channel around the clock.

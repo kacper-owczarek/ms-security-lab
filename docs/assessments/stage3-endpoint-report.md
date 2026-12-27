@@ -52,8 +52,10 @@ often (audit to block, exceptions); the baseline rarely does.
 **ASR: three rules in block, 15 in audit.** Credential theft from LSASS, abuse of vulnerable signed
 drivers and persistence through WMI belong to Microsoft's standard protection rules, which usually do
 not need a long audit. The review of seven days of audit data showed 15 events, all for the LSASS rule
-and all from `svchost.exe`, a known source of noise. The other rules stay in audit so that the
-simulations in stage 6 show what they would have caught. Controlled folder access is also in audit.
+and all from `svchost.exe`, a known source of noise. On WS02 and PAW01 the LSASS rule overlaps with LSA
+protection from the baseline; WS01 has no baseline yet, so the rule stays on everywhere. The other
+rules stay in audit so that the simulations in stage 6 show what they would have caught. Controlled
+folder access is also in audit.
 
 **EPM: hash or publisher.** The 7-Zip installer has no trusted signature, so its rule matches one file
 hash and needs an update with every version. Signed applications can use a rule for the publisher and
@@ -62,7 +64,8 @@ Mark of the Web; production would distribute common applications through Company
 
 **PAW01 as a lighter privileged access workstation.** For three administrators in a company of 200
 people: separate admin accounts, PIM, hardware keys and one managed device, without dedicated hardware.
-It has no EPM, because an admin device should not offer a way to ask for elevation.
+It has no EPM, because an admin device should not offer a way to ask for elevation. It sits on a
+virtual switch outside the office network and works when DC01 is off.
 
 ## Lessons
 - **A Global Administrator was silently a local administrator.** By default Entra ID adds the Global
@@ -84,7 +87,7 @@ It has no EPM, because an admin device should not offer a way to ask for elevati
 
 | Item | Decision |
 | --- | --- |
-| Custom indicator for a test domain | Test pending; indicators take time to reach devices |
+| Custom indicator for a test domain | Not blocked yet about 12 hours after it was created, with the settings checked; Microsoft allows up to 48 hours. Urgent containment therefore uses device isolation, not an indicator |
 | Remaining ASR rules, outbound connections of `mshta.exe` | Decide after the simulations in stage 6 |
 | Security baseline for WS01 | Deferred: Group Policy version from the Security Compliance Toolkit, free after the trial |
 | Startup PIN for BitLocker | Not used: silent encryption relies on the TPM only. Production should consider it for admin devices and executives |

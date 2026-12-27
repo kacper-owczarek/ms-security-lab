@@ -11,6 +11,7 @@
     - tenant ID                      -> <tenant-id>
     - verified domains               -> <domain>, <tenant>.onmicrosoft.com
     - users, groups, service principals referenced by ID -> <user:alias>, <group:name>, <sp:name>
+    - IP ranges of named locations   -> <ip-range>
     - object IDs, timestamps and OData metadata are dropped
   Well-known Microsoft IDs (role templates, first-party apps, FIDO2 AAGUIDs) stay as they are.
   GUIDs that remain are listed at the end for a manual check before committing.
@@ -50,6 +51,8 @@ function Remove-Metadata($Node, [int]$Depth = 0) {
     foreach ($p in $Node.PSObject.Properties) {
         if ($Depth -eq 0 -and $p.Name -eq 'id') { continue }
         if ($p.Name -in 'createdDateTime', 'modifiedDateTime', 'lastModifiedDateTime', 'deletedDateTime', '@odata.context') { continue }
+        # Public addresses of offices and homes never go to the repository
+        if ($p.Name -eq 'cidrAddress') { $clean[$p.Name] = '<ip-range>'; continue }
         if ($p.Name -like '*@odata.*' -or $p.Name -like '@odata.*' -and $p.Name -ne '@odata.type') { continue }
         $clean[$p.Name] = Remove-Metadata $p.Value ($Depth + 1)
     }

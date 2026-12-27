@@ -1,10 +1,16 @@
 version: 2
 updates:
+  # Cooldown: a compromised release is usually found within days, so new versions wait a week.
+  # Security updates are not delayed.
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
   - package-ecosystem: "terraform"
     directory: "/terraform"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7

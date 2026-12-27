@@ -20,11 +20,12 @@ current Microsoft licensing terms before quoting it to a customer.
 | Risk-based Conditional Access: sign-in risk → MFA, user risk → remediation (CA004, CA005) | Entra ID P2 | Not included: add Entra ID P2 (or E5 Security) for all users, or keep static MFA everywhere and review risky sign-ins manually | AB | (b), (i) |
 | Just-in-time admin roles with step-up (PIM, authentication context `c1`, CA006) | Entra ID P2 for each admin | P2 licenses for admins only; without them, separate admin accounts with standing roles and periodic manual reviews | LP | (i) |
 | No permanent active role assignments in PIM role settings | Entra ID P2 | As above | LP | (i) |
+| Quarterly access reviews: Global and Security Administrator, Owner and User Access Administrator on the subscription | Entra ID P2 | Not included: review role assignments by hand | LP | (i) |
 | Protected actions for CA, named locations, cross-tenant settings, permanent deletion | Entra ID P1 | Same | LP, AB | (i) |
 | Restricted management administrative unit for CA groups | Entra ID P1 | Same | LP | (i) |
 | Two break-glass accounts: cloud-only, passkeys, excluded from CA, custom Maester test | Free (P1 for CA) | Same | AB | (c) |
 | User consent disabled, admin consent workflow | Free | Same | LP | (d), (i) |
-| Tenant settings: no app registration, tenant or group creation by users; restricted guests; admin center restricted; legacy PowerShell blocked | Free | Same | LP | (g), (i) |
+| Tenant settings: no app registration, tenant or group creation by users; restricted guests; admin center pages hidden (friction only); legacy PowerShell blocked | Free | Same | LP | (g), (i) |
 | Password protection with custom banned list (cloud) | Entra ID P1 | Same | VE | (g) |
 | Cloud Sync with password hash sync; Tier 0 accounts out of scope | Free | Same | LP | (i) |
 | SSPR with password writeback for users, blocked for admins | Entra ID P1 | Same | VE | (c), (i) |

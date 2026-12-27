@@ -58,13 +58,13 @@ Every policy excludes `sg-breakglass`; a custom Maester test ([`tests/maester/Br
   - activation of 2 hours (4 for Global Reader), with authentication context `c1` and justification,
   - permanent active assignment disallowed in role settings for every role except Global Administrator.
 - Protected actions require `c1` for changes to Conditional Access policies, named locations, cross-tenant access settings, permanent deletion and authentication context assignments.
-- `sg-breakglass` and `sg-admins` sit in the restricted management administrative unit `AU-CA-Protected`: even Global Administrator cannot change them; only an AU-scoped Groups Administrator can.
+- `sg-breakglass` and `sg-admins` sit in the restricted management administrative unit `AU-CA-Protected`: tenant-wide roles, Global Administrator included, cannot change them; only an AU-scoped Groups Administrator can. A Global Administrator could still assign themselves a role scoped to the unit, but that is a separate step in the audit log.
 
 **Applications and tenant settings**
 - User consent disabled; admin consent workflow tested end to end (request, review, deny).
 - Users cannot register applications or agent identity blueprints, create tenants or security groups.
 - Guest access is restricted, and only admin roles can invite guests.
-- Entra admin center restricted to admins; legacy MSOnline and Azure AD PowerShell blocked.
+- Entra admin center: common pages hidden from non-admins (friction, not a security boundary); legacy MSOnline and Azure AD PowerShell blocked.
 - SharePoint: legacy authentication blocked, idle session sign-out after 1 hour.
 - Device settings:
   - users cannot read BitLocker keys,
@@ -80,7 +80,7 @@ Every policy excludes `sg-breakglass`; a custom Maester test ([`tests/maester/Br
 
 ## Lessons
 - **The configuration export found what the portal hid.** CA001 still excluded the admin account: the policy template excludes its creator automatically.
-- **Hardening has to be checked against the access model.** Restricting the Entra admin center to admins also blocks admins who hold only eligible roles; roles are now activated through the PIM blade in the Azure portal.
+- **Hardening has to be checked against the access model.** Restricting the Entra admin center to admins also hides its common pages from admins who hold only eligible roles. PIM stays reachable through the search bar or the Azure portal, so roles can still be activated, and for the same reason [Microsoft does not treat the switch as a security measure](https://learn.microsoft.com/en-us/entra/fundamentals/users-default-permissions).
 - **PIM settings are per role.** A newly eligible role starts with default settings (plain MFA, 8 hours, permanent active assignment allowed), so reviewing them is a step of every role assignment.
 - **A test can push the wrong way.** ZTA asks for an owner on Microsoft Graph Command Line Tools, but an owner can add credentials to that service principal, which ZTA itself checks against. No owner was added.
 - **One Cloud Sync agent is a single point of failure.**

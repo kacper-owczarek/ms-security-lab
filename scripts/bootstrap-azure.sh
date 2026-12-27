@@ -1,13 +1,20 @@
 #!/usr/bin/env bash
 # One-time bootstrap: everything that needs rights above the lab resource group.
 # Run as the subscription owner (Cloud Shell, Bash). Safe to re-run.
+#
+# Real identifiers come from the environment, so this tracked file never has to be edited:
+#   export SUBSCRIPTION_ID=<sub-id> GH_OWNER=<owner> GH_OWNER_ID=<owner_id> GH_REPO_ID=<repo_id>
+#   export STATE_SA=stmslabtfstate<suffix>   # 3-24 lowercase letters/digits, globally unique
+#   ./scripts/bootstrap-azure.sh
 set -euo pipefail
 
-SUBSCRIPTION_ID="<sub-id>"
+: "${SUBSCRIPTION_ID:?export SUBSCRIPTION_ID first}"
+: "${GH_OWNER:?export GH_OWNER first}"
+: "${GH_OWNER_ID:?export GH_OWNER_ID first}"
+: "${GH_REPO_ID:?export GH_REPO_ID first}"
+: "${STATE_SA:?export STATE_SA first}"
+GH_REPO="ms-security-lab"
 LOCATION="swedencentral"   # Standard_B2ats_v2 is NotAvailableForSubscription in other EU regions on this offer
-GH_OWNER="<owner>";        GH_OWNER_ID="<owner_id>"
-GH_REPO="ms-security-lab"; GH_REPO_ID="<repo_id>"
-STATE_SA="stmslabtfstate<suffix>"   # 3-24 lowercase letters/digits, globally unique
 
 az account set --subscription "$SUBSCRIPTION_ID"
 SUB_SCOPE="/subscriptions/${SUBSCRIPTION_ID}"

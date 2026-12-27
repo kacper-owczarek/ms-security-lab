@@ -51,3 +51,15 @@ terraform.rc
 .env
 # Unsanitized evidence: raw screenshots and exports with tenant data
 evidence/raw/
+# Scan reports, logs and archives: they contain tenant data or are only a transport format
+test-results/
+ZeroTrustReport/
+ad_hc_*
+*.log
+*.sarif
+*.zip
+*.patch
+# Keys and certificates
+*.pem
+*.key
+*.pfx

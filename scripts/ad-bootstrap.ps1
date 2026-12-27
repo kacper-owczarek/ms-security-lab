@@ -14,12 +14,13 @@ foreach ($ou in "Users", "Admins", "Workstations", "Servers") {
 }
 
 $users = @(
-    @{ Sam = "j.kowalski"; Given = "Jan";    Sur = "Kowalski"; Title = "Accountant" },
-    @{ Sam = "a.nowak";    Given = "Anna";   Sur = "Nowak";    Title = "HR Specialist" },
-    @{ Sam = "t.cel";      Given = "Tomasz"; Sur = "Cel";      Title = "Sales" }
+    # Department drives the dynamic groups in Entra ID (docs/tenant-plan.md)
+    @{ Sam = "j.kowalski"; Given = "Jan";    Sur = "Kowalski"; Title = "Accountant";                  Dept = "Finance" },
+    @{ Sam = "a.nowak";    Given = "Anna";   Sur = "Nowak";    Title = "Customer Support Specialist"; Dept = "Support" },
+    @{ Sam = "t.cel";      Given = "Tomasz"; Sur = "Cel";      Title = "Software Developer";          Dept = "Engineering" }
 )
 foreach ($u in $users) {
-    New-ADUser -Name "$($u.Given) $($u.Sur)" -GivenName $u.Given -Surname $u.Sur -Title $u.Title `
+    New-ADUser -Name "$($u.Given) $($u.Sur)" -GivenName $u.Given -Surname $u.Sur -Title $u.Title -Department $u.Dept `
         -SamAccountName $u.Sam -UserPrincipalName "$($u.Sam)@$UpnSuffix" `
         -Path "OU=Users,OU=Lab,$base" -AccountPassword $UserPassword -Enabled $true
 }
