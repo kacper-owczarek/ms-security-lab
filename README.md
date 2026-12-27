@@ -26,20 +26,24 @@ Dashed boxes are planned.
 
 ```mermaid
 flowchart LR
-  subgraph LAB["On-premises: Hyper-V lab (10.10.10.0/24)"]
-    DC01["DC01 (Tier 0): AD DS, DNS, DHCP<br/>Cloud Sync agent, MDI sensor"]
-    WS01["WS01: office PC<br/>domain-joined, GPO, LAPS in AD"]
-    WS02["WS02: developer laptop<br/>Entra-joined, Intune"]
-    PAW01["PAW01: managed admin device<br/>Entra-joined, Intune"]
+  subgraph LAB["On-premises: Hyper-V lab"]
+    subgraph OFFICE["Office network 10.10.10.0/24"]
+      DC01["DC01 (Tier 0): AD DS, DNS, DHCP<br/>Cloud Sync agent, MDI sensor"]
+      WS01["WS01: office PC<br/>domain-joined, GPO, LAPS in AD"]
+    end
+    subgraph REMOTE["Outside the office: internet only"]
+      WS02["WS02: developer laptop<br/>Entra-joined, Intune"]
+      PAW01["PAW01: managed admin device<br/>Entra-joined, Intune"]
+    end
   end
   subgraph M365["Microsoft 365 E5 tenant"]
     ENTRA["Entra ID<br/>CA, PIM, ID Protection"]
-    INTUNE["Intune<br/>compliance, LAPS"]
+    INTUNE["Intune<br/>compliance, baseline, LAPS, EPM"]
     XDR["Defender XDR<br/>MDE, MDI, MDO, MDA"]
-    PURVIEW["Purview<br/>labels, DLP"]:::planned
+    PURVIEW["Purview<br/>labels, DLP (in simulation)"]
   end
   subgraph AZ["Azure subscription"]
-    MGMT["rg-mslab: Log Analytics + Sentinel<br/>Key Vault, SOAR playbooks"]
+    MGMT["rg-mslab: Log Analytics + Sentinel<br/>Key Vault, SOAR playbooks (planned)"]
     NET["rg-mslab-net: hub with Azure Firewall (on demand)<br/>spoke with Bastion Developer, NAT gateway"]:::planned
     APP["rg-mslab-app: internal support tool VM<br/>no public IP"]:::planned
     T0["rg-mslab-tier0: Azure Arc for DC01<br/>monitor mode, no pipeline access"]:::planned
@@ -49,8 +53,8 @@ flowchart LR
   DC01 -- "Cloud Sync" --> ENTRA
   DC01 -- "MDI" --> XDR
   DC01 -.->|"Arc"| T0
-  WS01 -- "MDE" --> XDR
-  WS02 -- "Entra join" --> INTUNE
+  WS01 & WS02 & PAW01 -- "MDE" --> XDR
+  WS02 & PAW01 -- "managed by" --> INTUNE
   PAW01 -- "admin sign-ins only" --> ENTRA
   NET --- APP
   T0 -.->|"Defender for Servers"| MDC
@@ -70,8 +74,8 @@ flowchart LR
 | 0 | Repo, on-prem AD lab, Terraform pipeline, tenant plan, AD assessment | Done |
 | 1 | Tenant and Sentinel | Done |
 | 2 | Identity: Cloud Sync, Conditional Access, PIM, MDI, assessment before and after | Done |
-| 3 | Endpoints: Intune, Windows LAPS, Endpoint Privilege Management, Defender for Endpoint, ASR, managed admin device | In progress |
-| 4 | Mail, data and SaaS: Defender for Office 365, Purview, Defender for Cloud Apps | Planned |
+| 3 | Endpoints: Intune, Windows LAPS, Endpoint Privilege Management, Defender for Endpoint, ASR, managed admin device | Done |
+| 4 | Mail, data and SaaS: Defender for Office 365, Purview, Defender for Cloud Apps | In progress |
 | 5 | Azure and servers: Defender for Cloud, Azure Arc, hub-spoke network, Bastion, Azure Firewall | Planned |
 | 6 | Simulations, detections and SOAR | Planned |
 | 7 | Write-ups and publication | Planned |

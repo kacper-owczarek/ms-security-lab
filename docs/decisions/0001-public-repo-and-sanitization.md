@@ -9,10 +9,11 @@ identifiers and evidence that should not be published.
 
 ## Decision
 - Code, configuration exports, KQL rules and write-ups are public.
-- Tenant ID, subscription ID, object IDs, user principal names and the custom domain
-  are replaced with placeholders such as `<tenant-id>` and `<domain>`.
+- Tenant ID, subscription ID, object IDs, the custom domain and public IP ranges are
+  replaced with placeholders such as `<tenant-id>` and `<domain>`. Account names stay
+  readable without the domain (`kacper.admin@<domain>`), so the documents make sense.
 - Raw screenshots and exports go to `evidence/raw/`, which is git-ignored; only
-  reviewed, sanitized copies are committed to `evidence/`.
+  reviewed, sanitized copies reach `config-exports/` and the reports in `docs/`.
 - Workflow logs of a public repository are public. Terraform `plan` and `apply` output
   is written to files on the runner; the job summary lists only resource addresses and
   actions. On failure the last lines of the log are printed for debugging.

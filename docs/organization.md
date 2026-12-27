@@ -2,7 +2,7 @@
 
 The lab models one fictional company, so every control has an owner, a reason and a place in a
 single design. Lab objects (accounts, machines, Azure resources) are real; the company profile is
-invented. Items marked *planned* belong to stages that have not started yet.
+invented. Items marked *planned* are not built yet.
 
 ## Profile
 - A Polish SaaS scale-up: an HR and payroll platform for small and medium businesses. About 200
@@ -33,27 +33,27 @@ invented. Items marked *planned* belong to stages that have not started yet.
 | `t.cel` | Software developer, works remotely on WS02 | Intune compliance, Endpoint Privilege Management for developer tools, discovery of shadow IT and AI tools |
 | `kacper.admin` | IT and security, cloud administrator | Just-in-time roles in PIM, phishing-resistant MFA, admin work from the managed device PAW01 only |
 | `adm-kacper` | Active Directory administrator (Tier 0) | Signs in to DC01 only, never synchronized |
-| `bg-01`, `bg-02` | Emergency access | Excluded from Conditional Access, every sign-in raises an alert |
+| `bg-01`, `bg-02` | Emergency access | Excluded from Conditional Access; alert on every sign-in planned for stage 6 |
 
-Department groups (planned, stage 4): `sg-dept-finance`, `sg-dept-support` and `sg-dept-engineering`,
-dynamic groups on the `department` attribute synchronized from AD. They scope labels, DLP and phishing
-simulations. Workload identities: the pipeline's `plan` and `apply` apps, the Cloud Sync gMSA,
-`svc-domainjoin`, the honeytoken `svc-backup-old` and, in stage 6, managed identities of SOAR playbooks.
+Department groups: `sg-dept-finance`, `sg-dept-support` and `sg-dept-engineering`, dynamic groups on
+the `department` attribute synchronized from AD: the scope for labels, DLP and phishing simulations.
+Workload identities: the pipeline's `plan` and `apply` apps, the Cloud Sync gMSA,
+`svc-domainjoin`, a honeytoken account and, in stage 6, managed identities of SOAR playbooks.
 
 ## Devices and servers
 | Asset | Role | Management and protection |
 | --- | --- | --- |
 | DC01 | Domain controller from the first office: DNS, DHCP, Cloud Sync agent (Tier 0) | Defender for Identity sensor; planned: Azure Arc in monitor mode, Defender for Servers P2 (Defender for Endpoint), MDI sensor v3 |
 | WS01 | Office PC in Finance, still domain-joined | Group Policy, Windows LAPS in AD, Defender for Endpoint; antivirus, ASR and firewall policies through Defender security settings management |
-| WS02 | Developer laptop, remote work | Entra join, Intune compliance, BitLocker, Windows LAPS in Entra ID, security baseline, Defender for Endpoint, ASR, Endpoint Privilege Management |
+| WS02 | Developer laptop, remote work, outside the office network | Entra join, Intune compliance, BitLocker, Windows LAPS in Entra ID, security baseline, Defender for Endpoint, ASR, Endpoint Privilege Management |
 | PAW01 | Managed admin device | Entra join, Intune compliance, security baseline, no Endpoint Privilege Management; admins reach admin portals only from it (CA007, optionally CA011) |
 | `vm-app-01` | Internal support tool in Azure that produces customer data exports (planned) | Linux, no public IP, Bastion, Defender for Servers P2, logs through Azure Monitor Agent |
 
 ## Data and applications
 - Microsoft 365: mail, Teams, department SharePoint sites (Finance and Support among them), OneDrive.
-- Classification (planned): Public, General, Confidential and Highly Confidential; Highly Confidential
+- Classification: Public, General, Confidential and Highly Confidential; Highly Confidential
   encrypts customer data exports and finance documents.
-- DLP (planned): built-in sensitive information types for PESEL, IBAN and payment card numbers in
+- DLP (in simulation, enforcement planned): built-in sensitive information types for PESEL, IBAN and payment card numbers in
   Exchange, SharePoint, OneDrive, Teams and on WS02.
 - SaaS: Microsoft 365 and GitHub are sanctioned; other cloud apps, AI tools included, are found
   through discovery in Defender for Cloud Apps, and OAuth apps sit under app governance.
@@ -107,6 +107,8 @@ elsewhere. It is a small landing zone ([ADR 0006](decisions/0006-azure-landing-z
 ## Lab versus production
 - One domain controller and one Cloud Sync agent; production runs at least two of each.
 - PAW01 is a VM on the same laptop as the rest of the lab; production uses a managed laptop or dedicated hardware.
+- WS02 and PAW01 share a virtual switch outside the office network, so they work when DC01 is off. Only
+  the host firewall (inbound blocked) separates them; production keeps admin devices on their own network.
 - No VPN or private connection between on-premises and Azure; agents connect outbound over the internet.
 - One subscription without management groups, and no production platform; policies would normally
   be assigned at management group scope.
