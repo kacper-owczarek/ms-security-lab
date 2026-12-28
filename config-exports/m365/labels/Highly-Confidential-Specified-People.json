@@ -1,0 +1,70 @@
+{
+  "DisplayName": "Specified People",
+  "ParentId": "<label:Highly Confidential>",
+  "Priority": 11,
+  "Disabled": false,
+  "ContentType": "File, Email, Teamwork",
+  "Tooltip": "Highly Confidential data that requires protection and that can only be viewed by specified people, with limited rights.",
+  "LabelActions": [
+    {
+      "Type": "applycontentmarking",
+      "SubType": "footer",
+      "Settings": [
+        {
+          "Key": "alignment",
+          "Value": "Left"
+        },
+        {
+          "Key": "disabled",
+          "Value": "false"
+        },
+        {
+          "Key": "fontcolor",
+          "Value": "#000000"
+        },
+        {
+          "Key": "fontsize",
+          "Value": "10"
+        },
+        {
+          "Key": "margin",
+          "Value": "5"
+        },
+        {
+          "Key": "placement",
+          "Value": "Footer"
+        },
+        {
+          "Key": "text",
+          "Value": "Classified as Highly Confidential"
+        }
+      ]
+    },
+    {
+      "Type": "encrypt",
+      "SubType": null,
+      "Settings": [
+        {
+          "Key": "protectiontype",
+          "Value": "userdefined"
+        },
+        {
+          "Key": "disabled",
+          "Value": "false"
+        },
+        {
+          "Key": "donotforward",
+          "Value": "true"
+        },
+        {
+          "Key": "promptuser",
+          "Value": "true"
+        },
+        {
+          "Key": "encryptonly",
+          "Value": "false"
+        }
+      ]
+    }
+  ]
+}

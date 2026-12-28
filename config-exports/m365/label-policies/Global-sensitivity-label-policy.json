@@ -1,0 +1,38 @@
+{
+  "Name": "Global sensitivity label policy",
+  "Enabled": true,
+  "Mode": "Enforce",
+  "Priority": 0,
+  "Labels": [
+    "<label:Confidential / All Employees>",
+    "<label:Highly Confidential / All Employees>",
+    "<label:Confidential / Trusted People>",
+    "<label:Public>",
+    "<label:General>",
+    "<label:Highly Confidential>",
+    "<label:General / Anyone (unrestricted)>",
+    "<label:Highly Confidential / Specified People>",
+    "<label:Confidential / Anyone (unrestricted)>",
+    "<label:General / All Employees (unrestricted)>",
+    "<label:Confidential>"
+  ],
+  "Settings": [
+    "[defaultlabelid, <label:General / All Employees (unrestricted)>]",
+    "[teamworkmandatory, false]",
+    "[disablemandatoryinoutlook, true]",
+    "[teamworkdefaultlabelid, <label:General / All Employees (unrestricted)>]",
+    "[requiredowngradejustification, true]",
+    "[mandatory, false]",
+    "[powerbimandatory, false]",
+    "[outlookdefaultlabel, <label:General / Anyone (unrestricted)>]",
+    "[attachmentaction, recommended]",
+    "[siteandgroupmandatory, false]",
+    "[applylabeltoartifacts, false]"
+  ],
+  "ExchangeLocation": [
+    "All"
+  ],
+  "ModernGroupLocation": [
+    "All"
+  ]
+}

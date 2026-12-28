@@ -1,0 +1,86 @@
+{
+  "DisplayName": "All Employees",
+  "ParentId": "<label:Confidential>",
+  "Priority": 7,
+  "Disabled": false,
+  "ContentType": "File, Email, Teamwork",
+  "Tooltip": "Confidential data that requires protection, which allows all employees full permissions. Data owners can track and revoke content.",
+  "LabelActions": [
+    {
+      "Type": "applycontentmarking",
+      "SubType": "footer",
+      "Settings": [
+        {
+          "Key": "alignment",
+          "Value": "Left"
+        },
+        {
+          "Key": "disabled",
+          "Value": "false"
+        },
+        {
+          "Key": "fontcolor",
+          "Value": "#000000"
+        },
+        {
+          "Key": "fontsize",
+          "Value": "8"
+        },
+        {
+          "Key": "margin",
+          "Value": "5"
+        },
+        {
+          "Key": "placement",
+          "Value": "Footer"
+        },
+        {
+          "Key": "text",
+          "Value": "Classified as Confidential"
+        }
+      ]
+    },
+    {
+      "Type": "encrypt",
+      "SubType": null,
+      "Settings": [
+        {
+          "Key": "protectiontype",
+          "Value": "template"
+        },
+        {
+          "Key": "disabled",
+          "Value": "false"
+        },
+        {
+          "Key": "templateid",
+          "Value": "<template-id>"
+        },
+        {
+          "Key": "templatearchived",
+          "Value": "False"
+        },
+        {
+          "Key": "linkedtemplateid",
+          "Value": "<template-id>"
+        },
+        {
+          "Key": "contentexpiredondateindaysornever",
+          "Value": "Never"
+        },
+        {
+          "Key": "offlineaccessdays",
+          "Value": "-1"
+        },
+        {
+          "Key": "rightsdefinitions",
+          "Value": "[{\"Identity\":\"<tenant>.onmicrosoft.com\",\"Rights\":\"VIEW,VIEWRIGHTSDATA,DOCEDIT,EDIT,PRINT,EXTRACT,REPLY,REPLYALL,FORWARD,OBJMODEL\"}]"
+        },
+        {
+          "Key": "disableautomaticownerrights",
+          "Value": "False"
+        }
+      ]
+    }
+  ]
+}

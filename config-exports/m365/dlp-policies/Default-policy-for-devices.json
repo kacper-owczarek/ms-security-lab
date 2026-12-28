@@ -1,0 +1,11 @@
+{
+  "Name": "Default policy for devices",
+  "Comment": "This policy detects the presence of credit card numbers in files on devices when users perform specific activities (such as printing a file). When detected, the activity is only audited (not blocked). Admins will receive an alert, but policy tips won't be displayed to users. You can edit these actions at any time.",
+  "Mode": "Disable",
+  "Enabled": false,
+  "Priority": 2,
+  "Workload": "Exchange, SharePoint, OneDriveForBusiness, EndpointDevices",
+  "EndpointDlpLocation": [
+    "All"
+  ]
+}

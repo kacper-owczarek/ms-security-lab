@@ -1,0 +1,44 @@
+{
+  "DisplayName": "Anyone (unrestricted)",
+  "ParentId": "<label:Confidential>",
+  "Priority": 6,
+  "Disabled": false,
+  "ContentType": "File, Email, Teamwork",
+  "Tooltip": "Data that does not require protection. Use this option with care and with appropriate business justification.",
+  "LabelActions": [
+    {
+      "Type": "applycontentmarking",
+      "SubType": "footer",
+      "Settings": [
+        {
+          "Key": "alignment",
+          "Value": "Left"
+        },
+        {
+          "Key": "disabled",
+          "Value": "false"
+        },
+        {
+          "Key": "fontcolor",
+          "Value": "#000000"
+        },
+        {
+          "Key": "fontsize",
+          "Value": "8"
+        },
+        {
+          "Key": "margin",
+          "Value": "5"
+        },
+        {
+          "Key": "placement",
+          "Value": "Footer"
+        },
+        {
+          "Key": "text",
+          "Value": "Classified as Confidential"
+        }
+      ]
+    }
+  ]
+}

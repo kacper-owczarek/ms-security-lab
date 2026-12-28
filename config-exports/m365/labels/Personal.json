@@ -1,0 +1,7 @@
+{
+  "DisplayName": "Personal",
+  "Priority": 0,
+  "Disabled": false,
+  "ContentType": "File, Email, Teamwork",
+  "Tooltip": "Non-business data, for personal use only."
+}

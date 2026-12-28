@@ -1,0 +1,8 @@
+{
+  "Name": "Default DLP policy - Protect sensitive M365 Copilot interactions",
+  "Comment": "Prevent data leakage and oversharing by restricting Microsoft 365 Copilot and agents from using sensitive info in Copilot interactions.",
+  "Mode": "Disable",
+  "Enabled": false,
+  "Priority": 4,
+  "Workload": "Exchange, SharePoint, OneDriveForBusiness, Applications"
+}

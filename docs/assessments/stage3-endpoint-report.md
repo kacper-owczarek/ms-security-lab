@@ -33,6 +33,7 @@ report to Defender for Endpoint.
 | Elevation of an unknown installer | Waits for administrator approval |
 | Elevation of an installer with a rule | Starts after the user gives a reason, without approval |
 | Network protection on WS02 | Microsoft's test site is blocked in PowerShell |
+| Custom indicator for a test domain, scoped to the workstation device group | Blocked on WS02 |
 
 ## Design decisions
 
@@ -82,12 +83,14 @@ virtual switch outside the office network and works when DC01 is off.
   left PAW01 as Base64 text in the clipboard and was verified with a file hash.
 - **DHCP can look healthy and not work.** On DC01 it started before Active Directory and stopped
   serving clients while the service was still running. A delayed start fixed it.
+- **Check the object before the mechanism.** The custom indicator looked broken for a day and a half,
+  because the test used a different domain than the one in the indicator. Reading the entry back in the
+  portal would have taken a minute.
 
 ## Open items
 
 | Item | Decision |
 | --- | --- |
-| Custom indicator for a test domain | Not blocked yet about 12 hours after it was created, with the settings checked; Microsoft allows up to 48 hours. Urgent containment therefore uses device isolation, not an indicator |
 | Remaining ASR rules, outbound connections of `mshta.exe` | Decide after the simulations in stage 6 |
 | Security baseline for WS01 | Deferred: Group Policy version from the Security Compliance Toolkit, free after the trial |
 | Startup PIN for BitLocker | Not used: silent encryption relies on the TPM only. Production should consider it for admin devices and executives |

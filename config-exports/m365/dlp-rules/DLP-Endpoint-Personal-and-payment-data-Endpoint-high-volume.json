@@ -1,0 +1,128 @@
+{
+  "Name": "Endpoint - high volume",
+  "ParentPolicyName": "DLP - Endpoint - Personal and payment data",
+  "Comment": "10 or more PESEL, IBAN or payment card numbers. Restricts USB, network share and print on managed devices, audits clipboard and upload.",
+  "Disabled": false,
+  "Priority": 0,
+  "AdvancedRule": {
+    "Version": "1.0",
+    "Condition": {
+      "Operator": "And",
+      "SubConditions": [
+        {
+          "ConditionName": "ContentContainsSensitiveInformation",
+          "Value": [
+            {
+              "Groups": [
+                {
+                  "Name": "Default",
+                  "Operator": "Or",
+                  "Sensitivetypes": [
+                    {
+                      "Name": "Credit Card Number",
+                      "Id": "50842eb7-edc8-4019-85dd-5a5c1f2bb085",
+                      "Mincount": 10,
+                      "Maxcount": -1,
+                      "Confidencelevel": "High",
+                      "Minconfidence": 85,
+                      "Maxconfidence": 100
+                    },
+                    {
+                      "Name": "International Banking Account Number (IBAN)",
+                      "Id": "e7dc4711-11b7-4cb0-b88b-2c394a771f0e",
+                      "Mincount": 10,
+                      "Maxcount": -1,
+                      "Confidencelevel": "High",
+                      "Minconfidence": 85,
+                      "Maxconfidence": 100
+                    },
+                    {
+                      "Name": "Poland National ID (PESEL)",
+                      "Id": "E3AAF206-4297-412F-9E06-BA8487E22456",
+                      "Mincount": 10,
+                      "Maxcount": -1,
+                      "Confidencelevel": "High",
+                      "Minconfidence": 85,
+                      "Maxconfidence": 100
+                    }
+                  ]
+                }
+              ],
+              "Operator": "And"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "BlockAccess": false,
+  "NotifyEndpointUser": {
+    "NotificationContent": [
+      "default:Ta czynność jest ograniczona. Jeśli to konieczne, podaj uzasadnienie."
+    ],
+    "NotificationHyperLink": [
+      "none"
+    ],
+    "NotificationTitle": [
+      "default:Plik zawiera dane osobowe lub płatnicze"
+    ]
+  },
+  "GenerateAlert": [
+    "true"
+  ],
+  "ReportSeverityLevel": "High",
+  "EndpointDlpRestrictions": [
+    {
+      "appgroup": "none",
+      "defaultmessage": "none",
+      "setting": "CloudEgress",
+      "value": "Audit"
+    },
+    {
+      "appgroup": "none",
+      "defaultmessage": "none",
+      "setting": "CopyPaste",
+      "value": "Audit"
+    },
+    {
+      "setting": "RequireBusinessJustification",
+      "value": "Required"
+    },
+    {
+      "appgroup": "none",
+      "defaultmessage": "none",
+      "setting": "RemovableMedia",
+      "value": "Warn"
+    },
+    {
+      "appgroup": "none",
+      "defaultmessage": "none",
+      "setting": "NetworkShare",
+      "value": "Warn"
+    },
+    {
+      "appgroup": "none",
+      "defaultmessage": "none",
+      "setting": "Print",
+      "value": "Warn"
+    },
+    {
+      "appgroup": "none",
+      "defaultmessage": "none",
+      "setting": "PasteToBrowser",
+      "value": "Audit"
+    },
+    {
+      "appgroup": "none",
+      "defaultmessage": "none",
+      "setting": "UnallowedBluetoothTransferApps",
+      "value": "Audit"
+    },
+    {
+      "appgroup": "none",
+      "defaultmessage": "none",
+      "setting": "RemoteDesktopServices",
+      "value": "Audit"
+    }
+  ]
+}

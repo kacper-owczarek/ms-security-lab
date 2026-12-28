@@ -1,0 +1,9 @@
+{
+  "EnableReportToMicrosoft": true,
+  "ReportJunkToCustomizedAddress": true,
+  "ReportPhishToCustomizedAddress": true,
+  "ReportNotJunkToCustomizedAddress": true,
+  "ReportPhishAddresses": [
+    "dmarc@<domain>"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "Name": "DLP - Personal and payment data",
+  "Mode": "Enable",
+  "Enabled": true,
+  "Priority": 0,
+  "Workload": "Exchange, SharePoint, OneDriveForBusiness, Teams",
+  "ExchangeLocation": [
+    "All"
+  ],
+  "SharePointLocation": [
+    "All"
+  ],
+  "OneDriveLocation": [
+    "All"
+  ],
+  "TeamsLocation": [
+    "All"
+  ]
+}
