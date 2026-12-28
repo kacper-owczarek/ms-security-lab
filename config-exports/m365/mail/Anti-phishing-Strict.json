@@ -1,0 +1,16 @@
+{
+  "RecommendedPolicyType": "Strict",
+  "PhishThresholdLevel": 4,
+  "EnableTargetedUserProtection": true,
+  "TargetedUsersToProtect": [
+    "Jan Kowalski;j.kowalski@<domain>"
+  ],
+  "EnableTargetedDomainsProtection": true,
+  "TargetedDomainsToProtect": [
+    "<domain>"
+  ],
+  "EnableOrganizationDomainsProtection": true,
+  "EnableMailboxIntelligenceProtection": true,
+  "EnableSpoofIntelligence": true,
+  "HonorDmarcPolicy": true
+}

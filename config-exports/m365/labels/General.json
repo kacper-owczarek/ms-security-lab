@@ -1,0 +1,7 @@
+{
+  "DisplayName": "General",
+  "Priority": 2,
+  "Disabled": false,
+  "ContentType": "None",
+  "Tooltip": "Business data that is not intended for public consumption. However, this can be shared with external partners, as required. Examples include a company internal telephone directory, organizational charts, internal standards, and most internal communication."
+}

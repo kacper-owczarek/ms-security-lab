@@ -1,0 +1,10 @@
+{
+  "Name": "DLP - Endpoint - Personal and payment data",
+  "Mode": "Enable",
+  "Enabled": true,
+  "Priority": 1,
+  "Workload": "Exchange, SharePoint, OneDriveForBusiness, EndpointDevices",
+  "EndpointDlpLocation": [
+    "sg-lab-users"
+  ]
+}

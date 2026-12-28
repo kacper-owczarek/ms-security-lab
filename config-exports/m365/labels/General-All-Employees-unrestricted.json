@@ -1,0 +1,8 @@
+{
+  "DisplayName": "All Employees (unrestricted)",
+  "ParentId": "<label:General>",
+  "Priority": 4,
+  "Disabled": false,
+  "ContentType": "File, Email, Teamwork",
+  "Tooltip": "Organization data that isn''t intended for public consumption. If you need to share this content with external partners, make sure it''s appropriate with data owners and relabel content as General/Anyone (unrestricted). Examples include a company internal telephone directory, organizational charts, internal standards, and most internal communication."
+}

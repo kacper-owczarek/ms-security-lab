@@ -1,0 +1,71 @@
+{
+  "Name": "External - high volume",
+  "ParentPolicyName": "DLP - Personal and payment data",
+  "Disabled": false,
+  "Priority": 0,
+  "AdvancedRule": {
+    "Version": "1.0",
+    "Condition": {
+      "Operator": "And",
+      "SubConditions": [
+        {
+          "ConditionName": "ContentContainsSensitiveInformation",
+          "Value": [
+            {
+              "Groups": [
+                {
+                  "Name": "Default",
+                  "Operator": "Or",
+                  "Sensitivetypes": [
+                    {
+                      "Name": "Credit Card Number",
+                      "Id": "50842eb7-edc8-4019-85dd-5a5c1f2bb085",
+                      "Mincount": 10,
+                      "Maxcount": -1,
+                      "Confidencelevel": "High",
+                      "Minconfidence": 85,
+                      "Maxconfidence": 100
+                    },
+                    {
+                      "Name": "International Banking Account Number (IBAN)",
+                      "Id": "e7dc4711-11b7-4cb0-b88b-2c394a771f0e",
+                      "Mincount": 10,
+                      "Maxcount": -1,
+                      "Confidencelevel": "High",
+                      "Minconfidence": 85,
+                      "Maxconfidence": 100
+                    },
+                    {
+                      "Name": "Poland National ID (PESEL)",
+                      "Id": "E3AAF206-4297-412F-9E06-BA8487E22456",
+                      "Mincount": 10,
+                      "Maxcount": -1,
+                      "Confidencelevel": "High",
+                      "Minconfidence": 85,
+                      "Maxconfidence": 100
+                    }
+                  ]
+                }
+              ],
+              "Operator": "And"
+            }
+          ]
+        },
+        {
+          "ConditionName": "AccessScope",
+          "Value": "NotInOrganization"
+        }
+      ]
+    }
+  },
+  "BlockAccess": true,
+  "BlockAccessScope": "PerUser",
+  "NotifyUser": [
+    "LastModifier"
+  ],
+  "NotifyAllowOverride": "WithJustification",
+  "GenerateAlert": [
+    "true"
+  ],
+  "ReportSeverityLevel": "High"
+}

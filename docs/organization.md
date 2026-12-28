@@ -53,7 +53,7 @@ Workload identities: the pipeline's `plan` and `apply` apps, the Cloud Sync gMSA
 - Microsoft 365: mail, Teams, department SharePoint sites (Finance and Support among them), OneDrive.
 - Classification: Public, General, Confidential and Highly Confidential; Highly Confidential
   encrypts customer data exports and finance documents.
-- DLP (in simulation, enforcement planned): built-in sensitive information types for PESEL, IBAN and payment card numbers in
+- DLP: built-in sensitive information types for PESEL, IBAN and payment card numbers in
   Exchange, SharePoint, OneDrive, Teams and on WS02.
 - SaaS: Microsoft 365 and GitHub are sanctioned; other cloud apps, AI tools included, are found
   through discovery in Defender for Cloud Apps, and OAuth apps sit under app governance.
@@ -77,7 +77,7 @@ elsewhere. It is a small landing zone ([ADR 0006](decisions/0006-azure-landing-z
   install extensions on the Arc resource can run code as SYSTEM on the domain controller, so the
   agent runs in monitor mode, the resource has its own resource group and Owner is granted through PIM only.
 - **Tier 1:** the Azure subscription and its VMs, Security, Intune and Exchange Administrator roles,
-  the pipeline's `apply` identity.
+  Microsoft Sentinel Contributor on `rg-mslab`, the pipeline's `apply` identity.
 - **Tier 2:** WS01, WS02, user accounts and their data.
 - Admins work from the managed device PAW01. Full privileged access workstations
   are common in large and regulated organizations; a company of this size usually relies on separate

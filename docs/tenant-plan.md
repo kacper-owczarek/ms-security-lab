@@ -10,7 +10,7 @@ Items that are not built yet are marked *planned*.
 | --- | --- | --- | --- | --- |
 | `bg-01@<tenant>.onmicrosoft.com` | Cloud-only, emergency access | Global Administrator, permanent active | Passkeys on both security keys; long password stored offline | Excluded from every CA policy; alert on every sign-in *planned* (stage 6); [runbook](runbooks/break-glass.md) |
 | `bg-02@<tenant>.onmicrosoft.com` | Cloud-only, emergency access | Global Administrator, permanent active | As above | As above |
-| `kacper.admin@<domain>` | Cloud-only admin | Eligible in PIM: Global, Security, Intune, Exchange, Hybrid Identity Administrator and Global Reader (for assessments); Groups Administrator scoped to `AU-CA-Protected`; Owner of the Azure subscription, also eligible | Passkey on the primary key, backup on the second key | Member of `sg-admins`; E5 license without Exchange Online |
+| `kacper.admin@<domain>` | Cloud-only admin | Eligible in PIM: Global, Security, Intune, Exchange, Hybrid Identity Administrator and Global Reader (for assessments); Groups Administrator scoped to `AU-CA-Protected`; Owner of the Azure subscription and Microsoft Sentinel Contributor on `rg-mslab`, also eligible | Passkey on the primary key, backup on the second key | Member of `sg-admins`; E5 license without Exchange Online |
 | `tenant-owner@<tenant>.onmicrosoft.com` | Trial sign-up account, renamed | Billing roles only | Sign-in blocked | Billing administration moved to kacper.admin |
 | `j.kowalski`, `a.nowak`, `t.cel` (`@<domain>`) | Synced from AD (Cloud Sync) | None | Microsoft Authenticator | Test users with E5 licenses |
 | `adm-kacper@ad.<domain>` | On-premises only | Domain Admins | Password | Never synced |
@@ -44,14 +44,14 @@ instead of `sg-admins`, because access reviews do not support groups in a restri
 | CA009 | Secure security info registration | All users − sg-breakglass | User action: register security information | None (no trusted location: the admin works over a shared commercial VPN) | Authentication strength: Multifactor authentication; new users register with a TAP | 2, added after the baseline scan |
 | CA010 | Require MFA to register or join devices | All users − sg-breakglass | User action: register or join devices | None | Require MFA | 2 in report-only; on since stage 3, together with the device registration MFA setting turned off |
 | CA011 | Admins only from the managed admin device | sg-admins and admin directory roles − sg-breakglass | All resources | Filter for devices: exclude devices with `extensionAttribute1` = `PAW` | Block | 3, *optional* (PAW01) |
-| CA012 | Session control on non-compliant devices | sg-lab-users − sg-breakglass | Office 365 | Filter for devices: `isCompliant` is not true | Session: Conditional Access App Control (Defender for Cloud Apps policy blocks download of Highly Confidential files) | 4, on since 2026-12-27 |
+| CA012 | Highly Confidential docs download restriction | sg-lab-users − sg-breakglass | Office 365 | Filter for devices: `isCompliant` is not true | Session: Conditional Access App Control (Defender for Cloud Apps policy blocks download of Highly Confidential files) | 4, on since 2026-12-27 |
 
 New policies start in report-only mode. CA003 was the exception: it was turned on at once, because
 every admin already had two tested keys. The groups that CA policies rely on (`sg-breakglass`,
 `sg-admins`) sit in the restricted management administrative unit `AU-CA-Protected`: tenant-wide
 roles, Global Administrator included, cannot change them; only Groups Administrator scoped to
 the unit (eligible in PIM) can. The deployed policies are exported to
-[`config-exports/entra/`](../config-exports/); CA012 joins them with the export at the end of stage 4.
+[`config-exports/entra/`](../config-exports/).
 
 ## Endpoints (stage 3)
 Deployed policies: [`config-exports/intune/`](../config-exports/), decisions and test results:
@@ -72,22 +72,27 @@ Deployed policies: [`config-exports/intune/`](../config-exports/), decisions and
 Windows Update rings, App Control for Business and Windows Hello for Business are deferred as cheap
 after the trial (ADR 0005).
 
-## Mail, data and SaaS (stage 4, in progress)
-| Item | Where | State |
-| --- | --- | --- |
-| Preset security policies: Standard for all users, Strict for `j.kowalski` (Finance), impersonation protection for that user and `lab.<domain>` | Defender portal: Email & collaboration → Policies & rules | On since 2026-12-27 |
-| Priority account tag for `j.kowalski` | Microsoft 365 admin center / Defender portal | *Planned* |
-| Attack simulation training: credential harvest campaign for `sg-lab-users`, assigned training | Defender portal: Email & collaboration → Attack simulation training | Running since 2026-12-27 |
-| User reported messages to Defender | Defender portal: Settings → Email & collaboration | *Planned* |
-| SPF, DKIM and DMARC for `lab.<domain>`: `p=quarantine` from the start (Microsoft 365 is the only sender), aggregate reports to a shared mailbox | DNS provider; Defender portal | On; all three pass at an external recipient |
-| Sensitivity labels: Microsoft's default set (Public, General, Confidential, Highly Confidential with sublabels), General by default, a reason required to lower a label; Highly Confidential \ All Employees encrypts | Purview: Information Protection | On |
-| DLP for Exchange, SharePoint, OneDrive and Teams, all users: Poland national ID (PESEL), IBAN, payment cards sent outside; 1–9 items show a policy tip, 10 or more are blocked with an override and raise an alert | Purview: Data loss prevention | In simulation |
-| Endpoint DLP, `sg-lab-users`: 10 or more of the same items; USB, network share and print are blocked with an override, clipboard and upload only audited. Devices onboarded through MDE | Purview: Data loss prevention; Settings → Device onboarding | In simulation since 2026-12-27 |
-| Cloud Discovery from MDE | Defender portal: Cloud apps | Integration on, review *planned* |
-| Unsanctioned apps blocked by network protection | Defender portal: Cloud apps | *Planned* |
-| Microsoft 365 app connector with file and label scanning | Defender portal: Cloud apps | On |
-| Activity policies, app governance for OAuth apps | Defender portal: Cloud apps | *Planned* |
-| Session policy: block download of Highly Confidential files on non-compliant devices (with CA012) | Defender portal: Cloud apps → Policies | On since 2026-12-27; on an unmanaged computer the file opens in the browser but does not download, on WS02 it does |
+## Mail, data and SaaS (stage 4)
+Deployed policies: [`config-exports/m365/`](../config-exports/), decisions and test results:
+[stage 4 report](assessments/stage4-mail-data-saas-report.md).
+
+| Item | Where |
+| --- | --- |
+| Preset security policies: Strict for `j.kowalski` (Finance), Standard for all other users; impersonation protection for `j.kowalski` and `lab.<domain>` in both | Defender portal: Email & collaboration → Policies & rules |
+| Priority account tag for `j.kowalski` | Defender portal: Settings → Email & collaboration → User tags |
+| Tenant-wide Exchange settings | [`scripts/set-exchange-baseline.ps1`](../scripts/set-exchange-baseline.ps1) |
+| User reported messages to Microsoft and to a shared mailbox | Defender portal: Settings → Email & collaboration |
+| SPF, DKIM and DMARC for `lab.<domain>`: `p=quarantine` from the start (Microsoft 365 is the only sender), aggregate reports to a shared mailbox | DNS provider; Defender portal |
+| Attack simulation training: credential harvest campaign for `sg-lab-users`, assigned training | Defender portal: Email & collaboration → Attack simulation training |
+| Sensitivity labels: Microsoft's default set without Personal, General by default, a reason required to lower a label; Confidential / All Employees and Highly Confidential / All Employees encrypt for employees | Purview: Information Protection |
+| DLP for Exchange, SharePoint, OneDrive and Teams, all users: Poland national ID (PESEL), IBAN, payment cards sent outside; 1–9 matches notify the user, from 10 blocked with an override and a high severity alert | Purview: Data loss prevention |
+| Endpoint DLP for `sg-lab-users`: from 10 matches USB, network share and print are blocked with an override, clipboard and upload audited; just-in-time protection for files not evaluated yet | Purview: Data loss prevention |
+| Insider Risk Management: analytics, data leak policy triggered by DLP, pseudonyms on | Purview: Insider Risk Management |
+| Microsoft 365 app connector with file and label scanning | Defender portal: Settings → Cloud Apps |
+| Cloud Discovery from MDE; unsanctioned apps blocked, monitored apps with a warning | Defender portal: SaaS security |
+| Session policy: block download of Highly Confidential files on non-compliant devices (with CA012) | Defender portal: SaaS security → Policies |
+| Activity policy: alert on 10 downloads by one user in 5 minutes | Defender portal: SaaS security → Policies |
+| Review of OAuth apps and their permissions | Defender portal: SaaS security → OAuth apps |
 
 ## Detections (stage 6, *planned*)
 | Rule | Source | ATT&CK |

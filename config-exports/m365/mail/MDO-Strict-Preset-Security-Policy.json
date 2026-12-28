@@ -1,0 +1,8 @@
+{
+  "Identity": "Strict Preset Security Policy",
+  "State": "Enabled",
+  "Priority": 0,
+  "SentTo": [
+    "j.kowalski@<domain>"
+  ]
+}

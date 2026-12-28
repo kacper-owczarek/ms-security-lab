@@ -40,7 +40,7 @@ flowchart LR
     ENTRA["Entra ID<br/>CA, PIM, ID Protection"]
     INTUNE["Intune<br/>compliance, baseline, LAPS, EPM"]
     XDR["Defender XDR<br/>MDE, MDI, MDO, MDA"]
-    PURVIEW["Purview<br/>labels, DLP (in simulation)"]
+    PURVIEW["Purview<br/>labels, DLP, insider risk"]
   end
   subgraph AZ["Azure subscription"]
     MGMT["rg-mslab: Log Analytics + Sentinel<br/>Key Vault, SOAR playbooks (planned)"]
@@ -60,7 +60,7 @@ flowchart LR
   T0 -.->|"Defender for Servers"| MDC
   APP -.->|"Defender for Servers"| MDC
   MDC -.->|"alerts"| XDR
-  PURVIEW -.->|"DLP alerts"| XDR
+  PURVIEW -- "DLP alerts" --> XDR
   ENTRA -- "sign-in and audit logs" --> MGMT
   XDR -- "incidents, selected tables" --> MGMT
   M365 -- "Microsoft 365 audit" --> MGMT
@@ -75,7 +75,7 @@ flowchart LR
 | 1 | Tenant and Sentinel | Done |
 | 2 | Identity: Cloud Sync, Conditional Access, PIM, MDI, assessment before and after | Done |
 | 3 | Endpoints: Intune, Windows LAPS, Endpoint Privilege Management, Defender for Endpoint, ASR, managed admin device | Done |
-| 4 | Mail, data and SaaS: Defender for Office 365, Purview, Defender for Cloud Apps | In progress |
+| 4 | Mail, data and SaaS: Defender for Office 365, Purview, Defender for Cloud Apps | Done |
 | 5 | Azure and servers: Defender for Cloud, Azure Arc, hub-spoke network, Bastion, Azure Firewall | Planned |
 | 6 | Simulations, detections and SOAR | Planned |
 | 7 | Write-ups and publication | Planned |
@@ -87,9 +87,10 @@ period provides come first, cheap ones later ([ADR 0005](docs/decisions/0005-tri
 - [Active Directory assessment – PingCastle (risk score 50 → 10)](docs/assessments/pingcastle.md)
 - [Stage 2 identity hardening report (Maester 24% → 51% on the same tests, Entra ID 29% → 64%)](docs/assessments/stage2-identity-report.md) and [control map with licensing and NIS2](docs/assessments/stage2-control-map.md)
 - [Stage 3 endpoint hardening report](docs/assessments/stage3-endpoint-report.md)
+- [Stage 4 mail, data and SaaS report](docs/assessments/stage4-mail-data-saas-report.md)
 - [Tenant baseline before hardening](docs/assessments/tenant-baseline.md)
 - [Tenant design: accounts, groups, Conditional Access, endpoints, data, detections](docs/tenant-plan.md)
-- [Deployed Entra ID and Intune configuration, sanitized export](config-exports/)
+- [Deployed Entra ID, Intune, mail and Purview configuration, sanitized export](config-exports/)
 - [Microsoft Sentinel data sources and cost controls](docs/sentinel-costs.md)
 - [Break-glass runbook](docs/runbooks/break-glass.md)
 

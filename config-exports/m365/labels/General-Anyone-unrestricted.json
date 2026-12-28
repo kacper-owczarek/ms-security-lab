@@ -1,0 +1,8 @@
+{
+  "DisplayName": "Anyone (unrestricted)",
+  "ParentId": "<label:General>",
+  "Priority": 3,
+  "Disabled": false,
+  "ContentType": "File, Email, Teamwork",
+  "Tooltip": "Organization data that isn''t intended for public consumption but can be shared with external partners if appropriate. Examples include customer conversations that don''t include sensitive info or released marketing materials."
+}

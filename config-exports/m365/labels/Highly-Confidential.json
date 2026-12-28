@@ -1,0 +1,7 @@
+{
+  "DisplayName": "Highly Confidential",
+  "Priority": 9,
+  "Disabled": false,
+  "ContentType": "None",
+  "Tooltip": "Very sensitive business data that would cause damage to the business if it was shared with unauthorized people. Examples include employee and customer information, passwords, source code, and pre-announced financial reports."
+}

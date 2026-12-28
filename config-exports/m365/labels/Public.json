@@ -1,0 +1,7 @@
+{
+  "DisplayName": "Public",
+  "Priority": 1,
+  "Disabled": false,
+  "ContentType": "File, Email, Site, UnifiedGroup, Teamwork",
+  "Tooltip": "Business data that is specifically prepared and approved for public consumption."
+}

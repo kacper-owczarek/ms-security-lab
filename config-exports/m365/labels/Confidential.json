@@ -1,0 +1,7 @@
+{
+  "DisplayName": "Confidential",
+  "Priority": 5,
+  "Disabled": false,
+  "ContentType": "None",
+  "Tooltip": "Sensitive business data that could cause damage to the business if shared with unauthorized people. Examples include contracts, security reports, forecast summaries, and sales account data."
+}

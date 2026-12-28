@@ -1,0 +1,70 @@
+{
+  "DisplayName": "Trusted People",
+  "ParentId": "<label:Confidential>",
+  "Priority": 8,
+  "Disabled": false,
+  "ContentType": "File, Email, Teamwork",
+  "Tooltip": "Confidential data for internal/external sharing that can be reshared by trusted recipients.",
+  "LabelActions": [
+    {
+      "Type": "applycontentmarking",
+      "SubType": "footer",
+      "Settings": [
+        {
+          "Key": "alignment",
+          "Value": "Left"
+        },
+        {
+          "Key": "disabled",
+          "Value": "false"
+        },
+        {
+          "Key": "fontcolor",
+          "Value": "#000000"
+        },
+        {
+          "Key": "fontsize",
+          "Value": "10"
+        },
+        {
+          "Key": "margin",
+          "Value": "5"
+        },
+        {
+          "Key": "placement",
+          "Value": "Footer"
+        },
+        {
+          "Key": "text",
+          "Value": "Classified as Confidential"
+        }
+      ]
+    },
+    {
+      "Type": "encrypt",
+      "SubType": null,
+      "Settings": [
+        {
+          "Key": "protectiontype",
+          "Value": "userdefined"
+        },
+        {
+          "Key": "disabled",
+          "Value": "false"
+        },
+        {
+          "Key": "donotforward",
+          "Value": "false"
+        },
+        {
+          "Key": "promptuser",
+          "Value": "true"
+        },
+        {
+          "Key": "encryptonly",
+          "Value": "true"
+        }
+      ]
+    }
+  ]
+}
