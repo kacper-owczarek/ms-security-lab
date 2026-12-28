@@ -16,13 +16,6 @@ concurrency:
 env:
   TF_IN_AUTOMATION: "true"
   ARM_USE_OIDC: "true"
-  # Azure identifiers are not credentials, but they are kept as secrets so GitHub
-  # masks them in public logs (step env blocks are printed). ADR 0001.
-  ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
-  ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
-  TF_VAR_name_suffix: ${{ secrets.NAME_SUFFIX }}
-  TF_VAR_budget_email: ${{ secrets.BUDGET_EMAIL }}
-  TF_VAR_vm_admin_ssh_public_key: ${{ vars.VM_SSH_PUBLIC_KEY }}
   # Public repo: logs are public, so plan/apply output goes to files and
   # only resource addresses and actions are printed (ADR 0001).
   SUMMARY_JQ: >-
@@ -32,6 +25,7 @@ env:
 defaults:
   run:
     working-directory: terraform
+    shell: bash # with pipefail, so an error inside a pipe fails the step
 
 jobs:
   validate:
@@ -42,6 +36,8 @@ jobs:
       security-events: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
           terraform_wrapper: false
@@ -53,7 +49,7 @@ jobs:
         working-directory: .
         run: pipx run checkov==3.4.15 --directory . --framework terraform --compact -o cli -o sarif --output-file-path console,results.sarif
       - name: Upload Checkov results
-        if: always()
+        if: always() && hashFiles('results.sarif') != ''
         uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: results.sarif
@@ -73,9 +69,18 @@ jobs:
       contents: read
       id-token: write
     env:
+      # Azure identifiers are not credentials, but they are kept as secrets so GitHub masks them
+      # in public logs (step env blocks are printed, ADR 0001). Only jobs that need them get them.
       ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID_PLAN }}
+      ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      TF_VAR_name_suffix: ${{ secrets.NAME_SUFFIX }}
+      TF_VAR_budget_email: ${{ secrets.BUDGET_EMAIL }}
+      TF_VAR_vm_admin_ssh_public_key: ${{ secrets.VM_SSH_PUBLIC_KEY }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
           terraform_wrapper: false
@@ -114,8 +119,15 @@ jobs:
       id-token: write
     env:
       ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID_APPLY }}
+      ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      TF_VAR_name_suffix: ${{ secrets.NAME_SUFFIX }}
+      TF_VAR_budget_email: ${{ secrets.BUDGET_EMAIL }}
+      TF_VAR_vm_admin_ssh_public_key: ${{ secrets.VM_SSH_PUBLIC_KEY }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
           terraform_wrapper: false
