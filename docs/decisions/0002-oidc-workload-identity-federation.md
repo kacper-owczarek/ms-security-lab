@@ -13,9 +13,9 @@ request in the repository obtain a token that can change infrastructure.
 - Two Entra ID app registrations with no client secret and no certificate. GitHub
   Actions exchanges its short-lived OIDC token for an Entra ID token.
   - `gh-ms-security-lab-plan`: federated credential for `pull_request`; Reader on
-    `rg-mslab` and Storage Blob Data Reader on the `tfstate` container.
+    `rg-mslab`, `rg-mslab-net` and `rg-mslab-app`, and Storage Blob Data Reader on the `tfstate` container.
   - `gh-ms-security-lab-apply`: federated credential for `environment:lab` only;
-    Contributor on `rg-mslab` and Storage Blob Data Contributor on the `tfstate` container.
+    Contributor on the same resource groups and Storage Blob Data Contributor on the `tfstate` container.
     The `lab` environment requires manual approval and deploys only from `main`.
 - `plan` on pull requests runs with `-lock=false` because taking the state lock needs
   write access to the blob. A PR plan is advisory; the `apply` job re-plans on `main`
@@ -26,9 +26,8 @@ request in the repository obtain a token that can change infrastructure.
 - The `plan` job runs only for pull requests from this repository opened by a person:
   forked and Dependabot pull requests receive no OIDC token, so the job is skipped
   for them instead of failing.
-- Contributor cannot assign roles. Any future `azurerm_role_assignment` needs a
-  deliberate decision (a constrained User Access Administrator assignment), not a
-  broader default role.
+- Contributor cannot assign roles. Role assignments are made by the bootstrap, as for the
+  VM identity (ADR 0006), so the pipeline never needs that right.
 
 ## Consequences
 No secret to rotate or leak, and a compromised pull request can read but not change

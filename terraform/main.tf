@@ -1,7 +1,17 @@
 data "azurerm_client_config" "current" {}
 
+# Resource groups come from scripts/bootstrap-azure.sh. The Tier 0 group is deliberately absent:
+# the pipeline has no access to it (ADR 0006).
 data "azurerm_resource_group" "lab" {
   name = var.resource_group_name
+}
+
+data "azurerm_resource_group" "net" {
+  name = var.network_resource_group_name
+}
+
+data "azurerm_resource_group" "app" {
+  name = var.app_resource_group_name
 }
 
 resource "azurerm_log_analytics_workspace" "sentinel" {
@@ -12,6 +22,8 @@ resource "azurerm_log_analytics_workspace" "sentinel" {
   retention_in_days   = 90 # included with Sentinel at no extra cost
   daily_quota_gb      = 1  # hard cost fuse for the lab
   tags                = var.tags
+
+  local_authentication_enabled = false # Entra ID only, no shared workspace keys
 }
 
 resource "azurerm_sentinel_log_analytics_workspace_onboarding" "this" {

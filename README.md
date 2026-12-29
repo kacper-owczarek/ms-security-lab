@@ -44,10 +44,10 @@ flowchart LR
   end
   subgraph AZ["Azure subscription"]
     MGMT["rg-mslab: Log Analytics + Sentinel<br/>Key Vault, SOAR playbooks (planned)"]
-    NET["rg-mslab-net: hub with Azure Firewall (on demand)<br/>spoke with Bastion Developer, NAT gateway"]:::planned
-    APP["rg-mslab-app: internal support tool VM<br/>no public IP"]:::planned
+    NET["rg-mslab-net: hub (Azure Firewall on demand, planned)<br/>spoke with Bastion Developer, NAT gateway"]
+    APP["rg-mslab-app: internal support tool VM<br/>no public IP"]
     T0["rg-mslab-tier0: Azure Arc for DC01<br/>monitor mode, no pipeline access"]:::planned
-    MDC["Defender for Cloud<br/>CSPM, Servers P2, NIS2"]:::planned
+    MDC["Defender for Cloud<br/>CSPM, Servers P2, NIS2"]
   end
   GH["GitHub Actions: Terraform, Checkov<br/>plan: Reader, apply: Contributor + approval"]
   DC01 -- "Cloud Sync" --> ENTRA
@@ -58,7 +58,7 @@ flowchart LR
   PAW01 -- "admin sign-ins only" --> ENTRA
   NET --- APP
   T0 -.->|"Defender for Servers"| MDC
-  APP -.->|"Defender for Servers"| MDC
+  APP -- "Defender for Servers" --> MDC
   MDC -.->|"alerts"| XDR
   PURVIEW -- "DLP alerts" --> XDR
   ENTRA -- "sign-in and audit logs" --> MGMT
@@ -76,7 +76,7 @@ flowchart LR
 | 2 | Identity: Cloud Sync, Conditional Access, PIM, MDI, assessment before and after | Done |
 | 3 | Endpoints: Intune, Windows LAPS, Endpoint Privilege Management, Defender for Endpoint, ASR, managed admin device | Done |
 | 4 | Mail, data and SaaS: Defender for Office 365, Purview, Defender for Cloud Apps | Done |
-| 5 | Azure and servers: Defender for Cloud, Azure Arc, hub-spoke network, Bastion, Azure Firewall | Planned |
+| 5 | Azure and servers: Defender for Cloud, Azure Arc, hub-spoke network, Bastion, Azure Firewall | In progress |
 | 6 | Simulations, detections and SOAR | Planned |
 | 7 | Write-ups and publication | Planned |
 

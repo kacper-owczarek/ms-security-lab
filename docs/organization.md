@@ -61,13 +61,13 @@ Workload identities: the pipeline's `plan` and `apply` apps, the Cloud Sync gMSA
 
 ## Azure
 The lab subscription holds the company's IT and security workloads; the production platform runs
-elsewhere. It is a small landing zone ([ADR 0006](decisions/0006-azure-landing-zone-and-tier0-arc.md), proposed).
+elsewhere. It is a small landing zone ([ADR 0006](decisions/0006-azure-landing-zone-and-tier0-arc.md)).
 
 | Resource group | Content | Pipeline access |
 | --- | --- | --- |
 | `rg-mslab` | Log Analytics and Sentinel, Key Vault, data collection rules, SOAR playbooks | `apply`: Contributor |
-| `rg-mslab-net` | Hub (Azure Firewall on demand), spoke, NAT gateway, Bastion Developer (planned) | `apply`: Contributor |
-| `rg-mslab-app` | Internal support tool VM (planned) | `apply`: Contributor |
+| `rg-mslab-net` | Hub (Azure Firewall on demand, planned), spoke, NAT gateway, Bastion Developer, private endpoints | `apply`: Contributor |
+| `rg-mslab-app` | Internal support tool VM and its managed identity | `apply`: Contributor |
 | `rg-mslab-tier0` | Azure Arc resource of DC01 (planned) | None; Owner through PIM only |
 | `rg-mslab-tfstate` | Terraform state | State container only |
 
